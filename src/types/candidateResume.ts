@@ -1,15 +1,6 @@
 import z from 'zod';
 
-export type CandidateStatus =
-  | 'pending'
-  | 'new'
-  | 'reviewing'
-  | 'screening'
-  | 'interview'
-  | 'scored'
-  | 'offer'
-  | 'accepted'
-  | 'rejected';
+export type CandidateStatus = import('./applications').Application['status'];
 
 export const CandidateResumeResponseSchema = z.object({
   title: z.string(),
@@ -26,7 +17,7 @@ export const CandidateResumeResponseSchema = z.object({
 export const UpdateCandidateResumeRequestSchema = z.object({
   title: z.string(),
   experienceYears: z.number(),
-  expectedSalary: z.number(),
+  expectedSalary: z.number().nullable(),
   skills: z.array(z.string()),
   education: z.string(),
   about: z.string(),

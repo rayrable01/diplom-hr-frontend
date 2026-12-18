@@ -6,7 +6,7 @@ const vacanciesRouter = Router();
 export const vacanciesMock: VacancyResponse = [
   {
     id: '1',
-    creatorId: 'user-101',
+    creatorId: '2',
     title: 'Frontend Developer (React)',
     company: 'Yandex',
     description:
@@ -20,7 +20,7 @@ export const vacanciesMock: VacancyResponse = [
   },
   {
     id: '2',
-    creatorId: 'user-102',
+    creatorId: '2',
     title: 'Junior Frontend Developer',
     company: 'Yandex',
     description:
@@ -34,7 +34,7 @@ export const vacanciesMock: VacancyResponse = [
   },
   {
     id: '3',
-    creatorId: 'user-103',
+    creatorId: '2',
     title: 'Middle Fullstack Developer',
     company: 'Yandex',
     description:

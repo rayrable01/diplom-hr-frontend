@@ -111,6 +111,7 @@
 }
 
 .actionsTopRow {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -169,4 +170,23 @@
   color: #16a34a;
   font-size: 12px;
   font-weight: 600;
+}
+
+.card summary {
+  cursor: pointer;
+}
+
+.card p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (width <= 1100px) {
+  .card {
+    flex-wrap: wrap;
+  }
+
+  .actionsColumn {
+    width: 100%;
+  }
 }

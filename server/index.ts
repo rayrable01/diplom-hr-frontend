@@ -1,3 +1,4 @@
+import hiring from './endpoints/hiring';
 import express from 'express';
 import cors from 'cors';
 import healthRouter from './endpoints/health';
@@ -20,8 +21,9 @@ app
   .use(authRouter)
   .use(registerRouter)
   .use(loginRouter)
-  .use(vacanciesRouter);
+  .use(vacanciesRouter)
+  .use(hiring);
 
-app.listen(PORT, () => {
+app.listen(Number(PORT), '127.0.0.1', () => {
   console.log(`[Stub Server] API is running on http://localhost:${PORT}`);
 });

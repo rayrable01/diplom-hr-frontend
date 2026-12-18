@@ -30,7 +30,7 @@ export const LoginTemplate: FC<LoginTemplateProps> = ({
     mode: 'onBlur',
   });
 
-  const [loginUser, { isLoading }] = useLoginMutation();
+  const [loginUser, { isLoading, isError }] = useLoginMutation();
 
   const handleFormSubmit = async (values: LoginFormValues) => {
     const request: LoginRequest = {
@@ -38,7 +38,11 @@ export const LoginTemplate: FC<LoginTemplateProps> = ({
       password: values.password,
     };
 
-    await loginUser(request).unwrap();
+    try {
+      await loginUser(request).unwrap();
+    } catch {
+      return;
+    }
 
     onModalOpen(false);
   };
@@ -91,6 +95,7 @@ export const LoginTemplate: FC<LoginTemplateProps> = ({
           </button>
         </div>
       )}
+      {isError && <p role="alert">Проверьте почту и пароль или повторите попытку позже.</p>}
     </form>
   );
 };

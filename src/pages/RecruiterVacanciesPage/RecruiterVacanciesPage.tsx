@@ -1,88 +1,153 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useForm } from 'react-hook-form';
 import Container from '@/ui/Container/Container';
-import RecruiterVacancyCard from '@/components/RecruiterVacancyCard/RecruiterVacancyCard';
-import { Plus } from 'lucide-react';
-import clsx from 'clsx';
-import styles from './RecruiterVacanciesPage.module.css';
-
-const RecruiterVacanciesPage = () => {
+import Modal from '@/ui/Modal/Modal';
+import { useGetMeQuery } from '@/api/auth';
+import { useGetVacanciesQuery } from '@/api/vacanices';
+import { usePublishMutation, useArchiveMutation } from '@/api/hiring';
+import { money, tags } from '@/utils/hiring';
+import styles from '@/layout/Hiring.module.css';
+function VacancyForm({ close }: { close: () => void }) {
+  const [publish, state] = usePublishMutation();
+  const {
+    register,
+    handleSubmit,
+    getValues,
+    formState: { errors },
+  } = useForm({
+    defaultValues: {
+      title: '',
+      company: '',
+      description: '',
+      skills: '',
+      salaryMin: 0,
+      salaryMax: 0,
+      experience: 0,
+    },
+  });
   return (
-    <section className={styles.section}>
-      <Container className={styles.container}>
-        <header className={styles.header}>
-          <div className={styles.titleSection}>
-            <h1 className={styles.mainTitle}>Мои вакансии</h1>
-            <p className={styles.subtitle}>
-              Управление опубликованными вакансиями, просмотр откликов и статистика по найму
-            </p>
-          </div>
-          <button type="button" className={styles.createButton}>
-            <Plus size={18} />
-            <span>Создать вакансию</span>
-          </button>
-        </header>
-
-        {/* Табы фильтрации */}
-        <div className={styles.tabsList} role="tablist">
-          <button
-            type="button"
-            role="tab"
-            aria-selected="true"
-            className={clsx(styles.tabButton, styles.tabButtonActive)}
-          >
-            <span>Все вакансии</span>
-            <span className={styles.badge}>3</span>
-          </button>
-          <button type="button" role="tab" aria-selected="false" className={styles.tabButton}>
-            <span>Активные</span>
-            <span className={clsx(styles.badge, styles.badgeInactive)}>2</span>
-          </button>
-          <button type="button" role="tab" aria-selected="false" className={styles.tabButton}>
-            <span>Черновики</span>
-            <span className={clsx(styles.badge, styles.badgeInactive)}>1</span>
-          </button>
-        </div>
-
-        {/* Список вакансий рекрутера */}
-        <div className={styles.cardsList}>
-          <RecruiterVacancyCard
-            title="Senior Frontend Developer"
-            status="active"
-            salaryMin={240000}
-            salaryMax={320000}
-            requiredExperienceInYears={4}
-            requiredSkills={['React', 'TypeScript', 'Redux Toolkit', 'Next.js', 'Webpack']}
-            applicationsCount={32}
-            interviewCount={6}
-            createdAt="8 ноября 2026"
+    <form
+      className={styles.form}
+      onSubmit={handleSubmit(async ({ skills, experience, ...values }) => {
+        const result = await publish({
+          ...values,
+          requiredSkills: tags(skills),
+          requiredExperienceYears: experience,
+          status: 'ACTIVE',
+        });
+        if (!result.error) close();
+      })}
+    >
+      <label>
+        Должность
+        <input required {...register('title')} />
+      </label>
+      <label>
+        Компания
+        <input required {...register('company')} />
+      </label>
+      <label>
+        Описание
+        <textarea required {...register('description')} />
+      </label>
+      <label>
+        Навыки через запятую
+        <input required pattern=".*[^,\s].*" {...register('skills')} />
+      </label>
+      <div className={styles.grid}>
+        <label>
+          Опыт, лет
+          <input
+            required
+            type="number"
+            step="0.5"
+            min="0"
+            {...register('experience', { valueAsNumber: true })}
           />
-
-          <RecruiterVacancyCard
-            title="Middle Frontend Developer"
-            status="active"
-            salaryMin={180000}
-            salaryMax={230000}
-            requiredExperienceInYears={2}
-            requiredSkills={['React', 'TypeScript', 'CSS Modules', 'RTK Query']}
-            applicationsCount={19}
-            interviewCount={3}
-            createdAt="10 ноября 2026"
+        </label>
+        <label>
+          Зарплата от, ₽
+          <input
+            required
+            type="number"
+            min="0"
+            {...register('salaryMin', { valueAsNumber: true })}
           />
-
-          <RecruiterVacancyCard
-            title="Lead React Architect"
-            status="draft"
-            salaryMin={350000}
-            salaryMax={450000}
-            requiredExperienceInYears={6}
-            requiredSkills={['React', 'TypeScript', 'Microfrontends', 'System Design']}
-            applicationsCount={0}
-            interviewCount={0}
-            createdAt="12 ноября 2026"
+        </label>
+        <label>
+          До, ₽
+          <input
+            required
+            type="number"
+            min="0"
+            {...register('salaryMax', {
+              valueAsNumber: true,
+              validate: (value) => value >= getValues('salaryMin'),
+            })}
           />
-        </div>
-      </Container>
-    </section>
+        </label>
+      </div>
+      {errors.salaryMax && <span role="alert">Верхняя граница ниже минимальной зарплаты</span>}
+      {state.isError && <span role="alert">Проверьте поля и повторите попытку</span>}
+      <button className={styles.action} disabled={state.isLoading}>
+        Опубликовать
+      </button>
+    </form>
   );
-};
-
-export default RecruiterVacanciesPage;
+}
+export default function RecruiterVacanciesPage() {
+  const [open, setOpen] = useState(false);
+  const { data: user } = useGetMeQuery();
+  const { data, isError } = useGetVacanciesQuery({});
+  const vacancies = data?.filter((v) => v.creatorId === String(user?.id));
+  const [archive, state] = useArchiveMutation();
+  return (
+    <Container className={styles.page}>
+      <div className={styles.row}>
+        <h1>Мои вакансии</h1>
+        <button className={styles.action} onClick={() => setOpen(true)}>
+          Создать вакансию
+        </button>
+      </div>
+      {open && (
+        <Modal isOpen title="Новая вакансия" size="lg" onClose={() => setOpen(false)}>
+          <VacancyForm close={() => setOpen(false)} />
+        </Modal>
+      )}
+      {!vacancies && (isError ? 'Ошибка загрузки' : 'Загрузка…')}
+      {vacancies?.length === 0 && <p>Создайте первую вакансию для приёма откликов.</p>}
+      {state.isError && <span role="alert">Не удалось закрыть вакансию</span>}
+      {vacancies?.map((v) => (
+        <article key={v.id} className={styles.card}>
+          <div className={styles.row}>
+            <h2>{v.title}</h2>
+            <span className={styles.badge}>
+              {v.status === 'ACTIVE' ? 'Опубликована' : 'В архиве'}
+            </span>
+          </div>
+          <p>
+            {v.company} · {money(v.salaryMin)} – {money(v.salaryMax)}
+          </p>
+          <p>{v.requiredSkills.join(' · ')}</p>
+          <div className={styles.row}>
+            <Link className={styles.secondary} to={'/recruiter/applications?vacancy=' + v.id}>
+              Отклики →
+            </Link>
+            {v.status === 'ACTIVE' && (
+              <button
+                className={styles.secondary}
+                disabled={state.isLoading}
+                onClick={() => {
+                  if (window.confirm('Закрыть приём откликов на «' + v.title + '»?')) archive(v.id);
+                }}
+              >
+                В архив
+              </button>
+            )}
+          </div>
+        </article>
+      ))}
+    </Container>
+  );
+}

@@ -1,18 +1,11 @@
-import { Router, type Request, type Response } from 'express';
-import type { RegisterResponse } from '../../src/types/auth';
-
-const registerRouter = Router();
-
-const registerSuccessResponse: RegisterResponse = {
-  id: 0,
-  email: 'dyablo@gmail.com',
-  role: 'candidate',
-  fullName: 'Danil G',
-  createdAt: '2026-11-11T21:50:55.452Z',
-};
-
-registerRouter.post('/register', (_req: Request, res: Response) => {
-  return res.status(200).json(registerSuccessResponse);
+import { Router } from 'express';
+import { register } from '../session';
+import { registerRequestSchema } from '../../src/types/auth';
+const router = Router();
+router.post('/register', (req, res) => {
+  const data = registerRequestSchema.safeParse(req.body).data;
+  if (!data || data.password.length < 6) return res.sendStatus(422);
+  const user = register(data.email, data.password, data.fullName, data.role);
+  res.status(user ? 201 : 409).json(user ?? null);
 });
-
-export default registerRouter;
+export default router;

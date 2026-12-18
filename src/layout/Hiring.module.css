@@ -1,0 +1,148 @@
+.page,
+.stack,
+.form {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.page {
+  padding-block: 32px 64px;
+}
+
+.page h1,
+.page h2,
+.page p,
+.form p {
+  margin: 0;
+}
+
+.page h2 {
+  font-size: 21px;
+}
+
+.page p,
+.muted {
+  color: var(--textMuted);
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.card {
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+  border: 1px solid var(--controlBorder);
+  border-radius: 16px;
+  background: var(--contentBg);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.form {
+  max-width: 760px;
+}
+
+.form label {
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  min-width: 0;
+}
+
+.form input,
+.form textarea,
+.page select,
+.page input {
+  font: inherit;
+  font-weight: 400;
+  padding: 12px 14px;
+  border: 1px solid var(--controlBorder);
+  border-radius: 10px;
+  background: var(--contentBg);
+  color: var(--text);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.form textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.action,
+.secondary {
+  padding: 12px 18px;
+  font: inherit;
+  font-weight: 500;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  justify-self: start;
+}
+
+.action {
+  background: var(--submitButtonBg, #000);
+  color: white;
+}
+
+.secondary,
+.badge {
+  background: var(--controlBg);
+  color: var(--text);
+}
+
+.action:hover,
+.secondary:hover {
+  opacity: 0.82;
+}
+
+.action:disabled,
+.secondary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.badge {
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-size: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 16px;
+}
+
+.card strong {
+  font-size: 24px;
+}
+
+.card summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.card details p {
+  margin-top: 10px;
+}
+
+.card progress {
+  width: 100%;
+  accent-color: var(--text);
+}
+
+.error {
+  color: var(--errorTextColor, #dc2626);
+}

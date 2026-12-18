@@ -21,6 +21,7 @@ const vacanciesApi = baseApi.injectEndpoints({
         },
       }),
 
+      providesTags: ['Vacancies'],
       transformResponse: (response: unknown) => {
         return vacancyResponseSchema.parse(response);
       },
