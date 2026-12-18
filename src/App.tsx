@@ -7,6 +7,7 @@ import { NetworkStatus } from './ui/NetworkStatus/NetworkStatus';
 import { Server, Wifi } from 'lucide-react';
 import { useCheckHealthQuery } from './api/serviceApi/health';
 import { useGetConfigQuery } from './api/serviceApi/config';
+import { ConfidentialModal } from './layout/ConfidentialModal/ConfidentialModal';
 
 function App() {
   const { data: user, isLoading } = useGetMeQuery();
@@ -35,6 +36,7 @@ function App() {
             customError
           />
         )}
+        <ConfidentialModal />
       </main>
     </>
   );

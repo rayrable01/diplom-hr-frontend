@@ -1,0 +1,111 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 8px 4px;
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background-color: var(--controlBg);
+  color: var(--text);
+  border: 1px solid var(--controlBorder);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  margin-bottom: 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  background-color: var(--controlBg);
+  color: var(--textMuted);
+  border: 1px solid var(--controlBorder);
+}
+
+.title {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.description {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.highlight {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.subtext {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--textMuted);
+}
+
+.timerBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: var(--controlBg);
+  color: var(--textMuted);
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.timerIcon {
+  flex-shrink: 0;
+  color: var(--textMuted);
+}
+
+.timerValue {
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.confirmButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 20px;
+  background-color: var(--submitButtonBg);
+  color: var(--headerText);
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.confirmButton:hover {
+  background-color: var(--submitButtonHover);
+}
+
+.confirmButton:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
