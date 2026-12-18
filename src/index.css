@@ -1,27 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
-
 :root {
   --font-family:
-    'Roboto', -apple-system, blinkmacsystemfont, 'Segoe UI', helvetica, arial, sans-serif;
+    'Segoe UI', -apple-system, blinkmacsystemfont, 'Segoe UI', helvetica, arial, sans-serif;
 }
 
 :root,
 :root[data-theme='light'] {
-  --bg: #f8fafc;
+  --bg: #f6f8fc;
+  --primary: #125bed;
+  --blueSoft: #ebf2ff;
   --contentBg: #fff;
   --text: #0f172a;
   --textMuted: #64748b;
   --controlBg: #f1f5f9;
-  --controlBorder: #cbd5e1;
-  --headerBg: #000;
+  --controlBorder: #dce3ee;
+  --headerBg: #0d1016;
   --headerText: #fff;
-  --submitButtonBg: #000;
-  --submitButtonHover: #272525;
+  --submitButtonBg: var(--primary);
+  --submitButtonHover: #0849c6;
   --errorTextColor: #ef4444;
   --errorBg: rgb(179, 5, 5);
 }
 
 :root[data-theme='dark'] {
+  --blueSoft: #203452;
+  --submitButtonBg: #125bed;
+  --submitButtonHover: #0849c6;
   --bg: #0b0f19;
   --contentBg: #111827;
   --text: #f9fafb;
@@ -42,6 +45,8 @@
 }
 
 body {
+  font-size: 15px;
+  line-height: 1.4;
   margin: 0;
   padding: 0;
   font-family: var(--font-family);
@@ -55,12 +60,6 @@ a {
   text-decoration: none;
 }
 
-h1,
-h2,
-h3 {
-  margin: 0;
-}
-
 ul {
   list-style: none;
   margin: 0;
@@ -70,4 +69,25 @@ ul {
 button,
 a {
   cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  letter-spacing: -0.025em;
+  font-weight: 650;
+}
+
+h1 {
+  font-size: clamp(24px, 3vw, 30px);
+}
+
+h3 {
+  font-size: 16px;
 }

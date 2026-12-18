@@ -27,11 +27,11 @@ const hiring = baseApi.injectEndpoints({
       transformResponse: (value: unknown) => userApplicationsResponse.parse(value),
       providesTags: ['Applications'],
     }),
-    apply: builder.mutation<Application, { id: string; coverLetter: string }>({
-      query: ({ id, coverLetter }) => ({
+    apply: builder.mutation<Application, { id: string; coverLetter: string; answers: string[] }>({
+      query: ({ id, coverLetter, answers }) => ({
         url: '/vacancies/' + id + '/apply',
         method: 'POST',
-        body: { coverLetter },
+        body: { coverLetter, answers },
       }),
       invalidatesTags: ['Applications'],
     }),
@@ -56,8 +56,12 @@ const hiring = baseApi.injectEndpoints({
       transformResponse: (value: unknown) => applicationScoreSchema.array().parse(value),
       providesTags: ['Applications'],
     }),
-    rank: builder.mutation<unknown, string>({
-      query: (id) => ({ url: '/vacancies/' + id + '/score-all', method: 'POST' }),
+    rank: builder.mutation<unknown, { id: string; weights: number[] }>({
+      query: ({ id, weights }) => ({
+        url: '/vacancies/' + id + '/score-all',
+        method: 'POST',
+        body: { weights },
+      }),
       invalidatesTags: ['Applications'],
     }),
   }),

@@ -1,4 +1,17 @@
 .routeItem {
   color: var(--headerText);
-  font-weight: bold;
+  font-weight: 500;
+}
+
+.routeItem a {
+  display: block;
+  padding: 20px 0;
+  border-bottom: 3px solid transparent;
+  color: #ccd0d8;
+}
+
+.routeItem a[aria-current],
+.routeItem a:hover {
+  border-color: #639aff;
+  color: white;
 }

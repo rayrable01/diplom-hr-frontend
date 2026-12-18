@@ -1,17 +1,17 @@
 import { Router, type Request } from 'express';
-import { current } from '../session';
-import { vacanciesMock } from './vacancies';
-import { createVacancyRequestSchema } from '../../src/types/vacancies';
+import { current } from '../session.ts';
+import { vacanciesMock } from './vacancies.ts';
+import { createVacancyRequestSchema } from '../../src/types/vacancies.ts';
 import {
   UpdateCandidateResumeRequestSchema,
   type CandidateResumeResponse,
-} from '../../src/types/candidateResume';
+} from '../../src/types/candidateResume.ts';
 import {
   changeStatusRequest,
   applyApplicationRequest,
   type Application,
-} from '../../src/types/applications';
-import type { ApplicationScore } from '../../src/types/scoring';
+} from '../../src/types/applications.ts';
+import { defaultWeights, weightsSchema, type ApplicationScore } from '../../src/types/scoring.ts';
 const router = Router();
 const now = () => new Date().toISOString();
 const resumes = new Map<number, CandidateResumeResponse>();
@@ -27,6 +27,36 @@ resumes.set(1, {
   expectedSalary: 160000,
 });
 const examples = [
+  {
+    candidateName: 'Кирилл Лебедев',
+    experienceYears: 3,
+    skills: ['React', 'TypeScript', 'JavaScript', 'REST API', 'Git'],
+    about: 'Спроектировал модуль поиска с фильтрами и синхронизацией URL.',
+  },
+  {
+    candidateName: 'Дарья Соколова',
+    experienceYears: 1.5,
+    skills: ['JavaScript', 'TypeScript', 'React', 'Git', 'Redux Toolkit'],
+    about: 'Перенесла корзину интернет-магазина на Redux Toolkit.',
+  },
+  {
+    candidateName: 'Дмитрий Орлов',
+    experienceYears: 1,
+    skills: ['JavaScript', 'CSS', 'Git'],
+    about: 'Сверстал адаптивный лендинг для онлайн-курса.',
+  },
+  {
+    candidateName: 'Алина Козлова',
+    experienceYears: 2,
+    skills: ['React', 'JavaScript', 'Git', 'REST API'],
+    about: 'Разработала интерфейс службы поддержки и интеграцию с API.',
+  },
+  {
+    candidateName: 'Илья Смирнов',
+    experienceYears: 4,
+    skills: ['React', 'TypeScript', 'JavaScript', 'Git', 'REST API'],
+    about: 'Создал библиотеку компонентов для трёх продуктовых команд.',
+  },
   {
     candidateName: 'Анна Волкова',
     experienceYears: 4,
@@ -48,6 +78,20 @@ const examples = [
 ];
 const applications: Application[] = examples.map(({ candidateName, ...profile }, index) => ({
   id: index + 1,
+  answers: [
+    profile.about,
+    index % 3 === 2 ? '' : 'Для разработки использовал стек ' + profile.skills.join(', '),
+    [
+      'Проверил фильтры интеграционными тестами.',
+      'Сравнила сценарии оплаты до и после миграции.',
+      '',
+      'Провела проверку с операторами поддержки.',
+      'Добавил регрессионные тесты.',
+      'Снизила количество ошибок типизации в CI.',
+      '',
+      '',
+    ][index],
+  ],
   candidateId: 10001 + index,
   candidateName,
   candidateEmail: 'applicant' + index + '@example.com',
@@ -62,7 +106,7 @@ const applications: Application[] = examples.map(({ candidateName, ...profile },
     expectedSalary: null,
     updatedAt: now(),
   },
-  status: 'pending',
+  status: index === 0 ? 'interview' : index === 3 ? 'reviewing' : 'scored',
   createdAt: now(),
   updatedAt: now(),
 }));
@@ -98,6 +142,7 @@ candidate.post('/vacancies/:id/apply', (req, res) => {
     vacancyId,
     vacancyTitle: vacancy.title,
     resumeSnapshot: { ...resume },
+    answers: data.answers,
     coverLetter: data.coverLetter,
     status: 'pending',
     createdAt: now(),
@@ -166,10 +211,8 @@ router.get('/vacancies/:id/scores', (req, res) => {
       .flatMap((a) => scores.get(a.id) ?? []),
   );
 });
-router.post('/vacancies/:id/score-all', (req, res) => {
-  const vacancy = owned(req);
-  if (!vacancy) return res.sendStatus(404);
-  const scoredApplications = applications
+function calculate(vacancy: (typeof vacanciesMock)[number], weights: number[]) {
+  return applications
     .filter((a) => a.vacancyId === Number(vacancy.id))
     .map((a) => {
       const resume = UpdateCandidateResumeRequestSchema.parse(a.resumeSnapshot);
@@ -182,10 +225,16 @@ router.post('/vacancies/:id/score-all', (req, res) => {
       const experience = vacancy.requiredExperienceInYears
         ? Math.min(1, resume.experienceYears / vacancy.requiredExperienceInYears)
         : 1;
-      const score = Math.round(skillRatio * 70 + experience * 30);
+      const completion = a.answers.filter(Boolean).length / a.answers.length;
+      const points = [experience, skillRatio, completion].map(
+        (ratio) => Math.round(ratio * 100) / 10,
+      );
+      const score = Math.round(points.reduce((sum, value, i) => sum + value * weights[i], 0) / 10);
       const result = {
         id: a.id,
         applicationId: a.id,
+        points,
+        weights,
         score,
         confidence: 0,
         verdict: score >= 75 ? 'В шорт-лист' : 'Требуется проверка',
@@ -198,6 +247,14 @@ router.post('/vacancies/:id/score-all', (req, res) => {
       if (a.status === 'pending') a.status = 'scored';
       return result;
     });
+}
+calculate(vacanciesMock[0], defaultWeights);
+router.post('/vacancies/:id/score-all', (req, res) => {
+  const vacancy = owned(req);
+  if (!vacancy) return res.sendStatus(404);
+  const weights = weightsSchema.safeParse(req.body?.weights ?? defaultWeights).data;
+  if (!weights) return res.sendStatus(422);
+  const scoredApplications = calculate(vacancy, weights);
   res.json({ scoredApplications, processedCount: scoredApplications.length, message: 'OK' });
 });
 export default router;

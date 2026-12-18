@@ -14,8 +14,8 @@
   height: 56px;
   margin-bottom: 16px;
   border-radius: 50%;
-  background-color: var(--controlBg);
-  color: var(--text);
+  background-color: var(--blueSoft);
+  color: var(--primary);
   border: 1px solid var(--controlBorder);
 }
 

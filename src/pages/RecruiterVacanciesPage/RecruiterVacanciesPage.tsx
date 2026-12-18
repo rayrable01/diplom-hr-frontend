@@ -1,3 +1,5 @@
+import { Plus, Users, Archive, ArrowRight } from 'lucide-react';
+import { useApplicationsQuery } from '@/api/hiring';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
@@ -96,6 +98,21 @@ function VacancyForm({ close }: { close: () => void }) {
     </form>
   );
 }
+function VacancyLinks({ id }: { id: string }) {
+  const { data } = useApplicationsQuery(id, { refetchOnMountOrArgChange: true });
+  return (
+    <div className={styles.row}>
+      <Link className={styles.secondary} to={'/recruiter/applications?vacancy=' + id}>
+        <Users size={16} />
+        Отклики {data?.length}
+      </Link>
+      <Link className={styles.action} to={'/recruiter/candidates?vacancy=' + id}>
+        Рейтинг кандидатов
+        <ArrowRight size={16} />
+      </Link>
+    </div>
+  );
+}
 export default function RecruiterVacanciesPage() {
   const [open, setOpen] = useState(false);
   const { data: user } = useGetMeQuery();
@@ -107,6 +124,7 @@ export default function RecruiterVacanciesPage() {
       <div className={styles.row}>
         <h1>Мои вакансии</h1>
         <button className={styles.action} onClick={() => setOpen(true)}>
+          <Plus size={17} />
           Создать вакансию
         </button>
       </div>
@@ -131,9 +149,7 @@ export default function RecruiterVacanciesPage() {
           </p>
           <p>{v.requiredSkills.join(' · ')}</p>
           <div className={styles.row}>
-            <Link className={styles.secondary} to={'/recruiter/applications?vacancy=' + v.id}>
-              Отклики →
-            </Link>
+            <VacancyLinks id={v.id} />
             {v.status === 'ACTIVE' && (
               <button
                 className={styles.secondary}
@@ -142,7 +158,7 @@ export default function RecruiterVacanciesPage() {
                   if (window.confirm('Закрыть приём откликов на «' + v.title + '»?')) archive(v.id);
                 }}
               >
-                В архив
+                <Archive size={16} />В архив
               </button>
             )}
           </div>

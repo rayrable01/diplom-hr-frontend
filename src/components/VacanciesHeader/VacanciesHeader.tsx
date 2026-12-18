@@ -5,7 +5,9 @@ export const VacanciesHeader = () => {
     <div className={styles.headerContainer}>
       <div className={styles.titleSection}>
         <h1 className={styles.mainTitle}>Вакансии</h1>
-        <p className={styles.subtitle}>Найдите работу мечты среди актуальных вакансий</p>
+        <p className={styles.subtitle}>
+          Выберите вакансию и отправьте резюме с ответами на вопросы.
+        </p>
       </div>
     </div>
   );

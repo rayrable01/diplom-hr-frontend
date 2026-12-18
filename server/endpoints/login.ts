@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { login } from '../session';
-import { loginRequestSchema } from '../../src/types/auth';
+import { login } from '../session.ts';
+import { loginRequestSchema } from '../../src/types/auth.ts';
 const router = Router();
 router.post('/login', (req, res) => {
   const data = loginRequestSchema.safeParse(req.body).data;

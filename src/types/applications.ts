@@ -1,12 +1,20 @@
 import z from 'zod';
 
+export const questions = [
+  'Какую задачу вы решали в последнем проекте и за что отвечали лично?',
+  'Какие технологии из вакансии вы применяли на практике? Приведите пример.',
+  'Как вы проверили результат своей работы?',
+];
+const answers = z.array(z.string().trim()).length(questions.length);
 export const applyApplicationRequest = z.object({
+  answers,
   coverLetter: z.string(),
 });
 
 export const applicationSchema = z.object({
   id: z.number(),
   vacancyId: z.number(),
+  answers,
   candidateId: z.number(),
   resumeSnapshot: z.record(z.string(), z.unknown()),
   coverLetter: z.string().nullable().optional(),

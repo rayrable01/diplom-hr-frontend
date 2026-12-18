@@ -1,6 +1,6 @@
 import { randomUUID, scryptSync, timingSafeEqual } from 'node:crypto';
 import type { Request, Response } from 'express';
-import type { User } from '../src/types/auth';
+import type { User } from '../src/types/auth.ts';
 const accounts = new Map<string, { user: User; hash: Buffer }>();
 const sessions = new Map<string, User>();
 export function register(email: string, password: string, fullName: string, role: User['role']) {

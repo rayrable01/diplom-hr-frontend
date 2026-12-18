@@ -14,7 +14,7 @@ interface HeaderProps {
 export const Header: FC<HeaderProps> = ({ navigationRoutes, isLoading }) => {
   return (
     <header className={styles.header}>
-      <Container className={styles.headerContainer}>
+      <Container size="xl" className={styles.headerContainer}>
         <LogoLink />
         <NavigationList navigationRoutes={navigationRoutes} isLoading={isLoading} />
         <AuthButton isLoading={isLoading} />

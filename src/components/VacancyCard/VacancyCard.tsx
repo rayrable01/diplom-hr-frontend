@@ -1,3 +1,4 @@
+import { questions } from '@/types/applications';
 import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { useGetMeQuery } from '@/api/auth';
@@ -25,10 +26,7 @@ export const VacancyCard: FC<VacancyCardProps> = ({ vacancyData }) => {
     <article className={styles.card}>
       <div
         className={styles.logo}
-        style={{
-          backgroundColor: 'red',
-          color: 'white',
-        }}
+
         aria-hidden="true"
       >
         {firstLetter}
@@ -44,7 +42,11 @@ export const VacancyCard: FC<VacancyCardProps> = ({ vacancyData }) => {
         </div>
 
         <div className={styles.metaRow}>
-          <span>Опыт от {vacancyData.requiredExperienceInYears} лет</span>
+          <span>
+            {vacancyData.requiredExperienceInYears
+              ? 'Опыт от ' + vacancyData.requiredExperienceInYears + ' г.'
+              : 'Без опыта'}
+          </span>
         </div>
 
         <details>
@@ -74,7 +76,7 @@ export const VacancyCard: FC<VacancyCardProps> = ({ vacancyData }) => {
             </button>
           )}
           {open && (
-            <Modal isOpen onClose={() => setOpen(false)} title={vacancyData.title}>
+            <Modal size="lg" isOpen onClose={() => setOpen(false)} title={vacancyData.title}>
               {user ? (
                 <ApplyForm id={vacancyData.id} close={() => setOpen(false)} />
               ) : (
@@ -93,7 +95,9 @@ export default VacancyCard;
 function ApplyForm({ id, close }: { id: string; close: () => void }) {
   const { data, isError } = useResumeQuery();
   const [apply, state] = useApplyMutation();
-  const { register, handleSubmit } = useForm({ defaultValues: { coverLetter: '' } });
+  const { register, handleSubmit } = useForm({
+    defaultValues: { coverLetter: '', answers: questions.map(() => '') },
+  });
   if (data === undefined) return <p>{isError ? 'Ошибка загрузки резюме' : 'Загрузка…'}</p>;
   if (!data) return <Link to="/my-resume">Сначала создайте резюме →</Link>;
   return (
@@ -105,7 +109,15 @@ function ApplyForm({ id, close }: { id: string; close: () => void }) {
       })}
     >
       <strong>{data.title}</strong>
-      <p>{data.skills.join(', ')}</p>
+      <span>{data.skills.join(' · ')}</span>
+      <b>Анкета кандидата</b>
+      <span>Вопросы необязательны. При демо-оценке учитывается доля заполненных ответов.</span>
+      {questions.map((question, index) => (
+        <label key={question}>
+          {index + 1}. {question}
+          <textarea {...register(`answers.${index}`)} />
+        </label>
+      ))}
       <label>
         Сопроводительное письмо
         <textarea {...register('coverLetter')} />

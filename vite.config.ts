@@ -1,3 +1,4 @@
+import { app } from './server/app.ts';
 import react from '@vitejs/plugin-react';
 import svgr from 'vite-plugin-svgr';
 import path from 'node:path';
@@ -5,19 +6,22 @@ import { defineConfig } from 'vitest/config';
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), svgr()],
+  plugins: [
+    react(),
+    svgr(),
+    {
+      name: 'local-hr-mocks',
+      configureServer(server) {
+        server.middlewares.use('/api', app);
+      },
+      configurePreviewServer(server) {
+        server.middlewares.use('/api', app);
+      },
+    },
+  ],
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, 'src'),
-    },
-  },
-  server: {
-    proxy: {
-      '/api': {
-        target: 'http://127.0.0.1:3001',
-        changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, ''),
-      },
     },
   },
   test: {

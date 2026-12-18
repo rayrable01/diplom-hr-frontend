@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { register } from '../session';
-import { registerRequestSchema } from '../../src/types/auth';
+import { register } from '../session.ts';
+import { registerRequestSchema } from '../../src/types/auth.ts';
 const router = Router();
 router.post('/register', (req, res) => {
   const data = registerRequestSchema.safeParse(req.body).data;

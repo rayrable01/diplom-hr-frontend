@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { current, logout } from '../session';
+import { current, logout } from '../session.ts';
 const router = Router();
 router.get(['/auth/me', '/api/auth/me'], (req, res) => {
   const user = current(req);

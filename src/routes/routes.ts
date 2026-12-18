@@ -14,7 +14,7 @@ export const routes: RouteConfig[] = [
   {
     path: '/vacancies',
     component: lazy(() => import('@/pages/VacanciesPage/VacanciesPage')),
-    title: 'Список доступных вакансий',
+    title: 'Вакансии',
     role: 'candidate',
     isPublic: true,
   },

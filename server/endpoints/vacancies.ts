@@ -1,5 +1,5 @@
 import { Router, type Request, type Response } from 'express';
-import type { VacancyResponse } from '../../src/types/vacancies';
+import type { VacancyResponse } from '../../src/types/vacancies.ts';
 
 const vacanciesRouter = Router();
 

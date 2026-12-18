@@ -1,8 +1,16 @@
 import z from 'zod';
 
+export const criteria = ['Опыт', 'Технические навыки', 'Заполнение анкеты'];
+export const defaultWeights = [40, 45, 15];
+export const weightsSchema = z
+  .array(z.number().int().min(0).max(100))
+  .length(criteria.length)
+  .refine((values) => values.reduce((sum, value) => sum + value, 0) === 100);
 export const applicationScoreSchema = z.object({
   id: z.number(),
   applicationId: z.number(),
+  points: z.array(z.number()),
+  weights: weightsSchema,
   score: z.number(),
   verdict: z.string(),
   confidence: z.number(),
