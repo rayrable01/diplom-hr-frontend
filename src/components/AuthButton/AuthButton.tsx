@@ -20,7 +20,7 @@ export const AuthButton: FC<AuthButtonProps> = ({ isLoading }) => {
 
   const titleValue = authState === 'register' ? 'Зарегистрироваться' : 'Авторизация';
 
-  if (isLoading) {
+  if (isLoading && !isOpen) {
     return <Skeleton width="60px" height="24px" radius="4px" />;
   }
 

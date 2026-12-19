@@ -3,7 +3,7 @@ import z from 'zod';
 export const registerRequestSchema = z.object({
   email: z.email(),
   password: z.string(),
-  fullName: z.string(),
+  fullName: z.string().trim().min(1),
   role: z.enum(['candidate', 'hr']),
 });
 
