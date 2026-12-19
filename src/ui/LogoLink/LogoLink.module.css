@@ -1,26 +1,21 @@
 .logoLink {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
-  outline-offset: 4px;
+  gap: 12px;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 720;
+  letter-spacing: -0.055em;
 }
 
-.logoLink:hover {
-  opacity: 0.85;
-  transform: scale(1.03);
-}
-
-.logoLink:focus-visible {
-  outline: 2px solid var(--text);
-  border-radius: 50%;
-}
-
-.icon {
-  width: 40px;
-  height: 40px;
+.mark {
   display: block;
+  width: 23px;
+  height: 23px;
+  border: 2px solid #e4f599;
+  transform: skewY(-16deg);
+  box-shadow:
+    -4px 3px 0 -1px #244f44,
+    -5px 4px #b4d86c;
+  background: linear-gradient(90deg, transparent 46%, #e4f599 47% 54%, transparent 55%);
 }

@@ -30,7 +30,7 @@ const applicationsApi = baseApi.injectEndpoints({
       query: ({ id, ...body }) => ({
         url: `/vacancies/${id}/apply`,
         method: 'POST',
-        body: isFastApi ? { coverLetter: body.coverLetter } : body,
+        body,
       }),
       transformResponse: (value: unknown) => single.parse(value),
       invalidatesTags: (_result, _error, { id }) => [

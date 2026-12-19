@@ -7,12 +7,14 @@ import styles from './RegisterTemplate.module.css';
 import { useRegisterMutation } from '@/api/register';
 
 export interface RegisterTemplateProps {
+  allowHr?: boolean;
   serverError?: string | null;
   onSwitchToLogin: (arg: 'auth') => void;
   onModalOpen: (arg: boolean) => void;
 }
 
 export const RegisterTemplate: FC<RegisterTemplateProps> = ({
+  allowHr = true,
   serverError,
   onSwitchToLogin,
   onModalOpen,
@@ -65,25 +67,27 @@ export const RegisterTemplate: FC<RegisterTemplateProps> = ({
   return (
     <form className={styles.form} onSubmit={handleSubmit(handleFormSubmit)} noValidate>
       {/* Свитчер роли: Ищу работу / Ищу сотрудника */}
-      <div className={styles.roleSwitcher} role="group" aria-label="Выбор роли">
-        <button
-          type="button"
-          className={clsx(
-            styles.roleButton,
-            selectedRole === 'candidate' && styles.roleButtonActive,
-          )}
-          onClick={() => handleRoleChange('candidate')}
-        >
-          Ищу работу
-        </button>
-        <button
-          type="button"
-          className={clsx(styles.roleButton, selectedRole === 'hr' && styles.roleButtonActive)}
-          onClick={() => handleRoleChange('hr')}
-        >
-          Ищу сотрудника
-        </button>
-      </div>
+      {allowHr && (
+        <div className={styles.roleSwitcher} role="group" aria-label="Выбор роли">
+          <button
+            type="button"
+            className={clsx(
+              styles.roleButton,
+              selectedRole === 'candidate' && styles.roleButtonActive,
+            )}
+            onClick={() => handleRoleChange('candidate')}
+          >
+            Ищу работу
+          </button>
+          <button
+            type="button"
+            className={clsx(styles.roleButton, selectedRole === 'hr' && styles.roleButtonActive)}
+            onClick={() => handleRoleChange('hr')}
+          >
+            Ищу сотрудника
+          </button>
+        </div>
+      )}
 
       {serverError && <div className={styles.serverError}>{serverError}</div>}
 

@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { formatSalaryRange } from '@/utils/hiring';
-import { CheckIcon } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import styles from './VacancyCard.module.css';
 import type { Vacancy } from '@/types/vacancies';
 
@@ -26,7 +26,6 @@ export const VacancyCard: FC<VacancyCardProps> = ({ vacancyData, applied, onAppl
 
         <div className={styles.companyRow}>
           <span>{vacancyData.company}</span>
-          <CheckIcon size={15} />
         </div>
 
         <div className={styles.metaRow}>
@@ -64,7 +63,7 @@ export const VacancyCard: FC<VacancyCardProps> = ({ vacancyData, applied, onAppl
               className={styles.applyButton}
               onClick={() => onApply(vacancyData)}
             >
-              Откликнуться
+              Откликнуться <ArrowUpRight size={16} aria-hidden="true" />
             </button>
           )}
         </div>

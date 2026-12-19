@@ -9,12 +9,16 @@ export const questions = [
 const answers = z.array(z.string().trim()).length(questions.length);
 export const applyApplicationRequest = z.object({
   answers,
+  technicalAnswers: z.array(z.string()).optional(),
   coverLetter: z.string(),
 });
 
 export const applicationSchema = z.object({
   id: z.number(),
   vacancyId: z.number(),
+  technicalAnswers: z.array(z.string()).optional(),
+  questions: z.array(z.string()).optional(),
+  technicalQuestions: z.array(z.string()).optional(),
   answers,
   candidateId: z.number(),
   resumeSnapshot: CandidateResumeResponseSchema.omit({

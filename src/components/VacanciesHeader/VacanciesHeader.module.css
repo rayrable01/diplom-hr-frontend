@@ -1,9 +1,67 @@
-.mainTitle {
-  font-size: 28px;
-  letter-spacing: -0.7px;
+.hero {
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  border-radius: 18px;
+  padding: clamp(24px, 5vw, 58px);
+  background: #193e34;
+  color: #fff9e9;
 }
 
-.subtitle {
-  color: var(--textMuted);
-  margin: 7px 0 0;
+.hero h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  font-size: clamp(46px, 6vw, 84px);
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+.hero p {
+  margin: 14px 0 0;
+  color: #def1d9;
+}
+
+.print {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 54%;
+  overflow: hidden;
+  background: repeating-linear-gradient(90deg, transparent 0 39px, #cce99516 40px);
+}
+
+.print i {
+  display: block;
+  position: absolute;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  top: -12%;
+  right: -9%;
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 13px,
+    #d5ef91 14px 16px,
+    transparent 17px 20px
+  );
+}
+
+.print i:nth-child(2) {
+  right: 12%;
+  top: 26%;
+}
+
+.print i:nth-child(3) {
+  right: -36%;
+  top: 30%;
+}
+
+@media (width <= 640px) {
+  .print {
+    left: 68%;
+    opacity: 0.6;
+  }
+
+  .hero p {
+    max-width: 62%;
+  }
 }

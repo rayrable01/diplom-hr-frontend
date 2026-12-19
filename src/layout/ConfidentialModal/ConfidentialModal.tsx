@@ -6,15 +6,20 @@ import styles from './ConfidentialModal.module.css';
 
 export interface ConfidentialModalProps {
   autoCloseDelay?: number;
+  onDismiss?: () => void;
 }
 
-export const ConfidentialModal: FC<ConfidentialModalProps> = ({ autoCloseDelay = 10000 }) => {
+export const ConfidentialModal: FC<ConfidentialModalProps> = ({
+  autoCloseDelay = 10000,
+  onDismiss,
+}) => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(true);
   const initialSeconds = Math.max(0, Math.ceil(autoCloseDelay / 1000));
   const [remainingSec, setRemainingSec] = useState<number>(initialSeconds);
 
   const handleClose = () => {
     setIsModalOpen(false);
+    onDismiss?.();
   };
 
   useEffect(() => {

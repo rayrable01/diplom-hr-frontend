@@ -1,19 +1,15 @@
-import { isFastApi } from '@/api/serviceApi/apiRouter';
 import styles from './VacanciesHeader.module.css';
 
-export const VacanciesHeader = () => {
+export default function VacanciesHeader() {
   return (
-    <div className={styles.headerContainer}>
-      <div className={styles.titleSection}>
-        <h1 className={styles.mainTitle}>Вакансии</h1>
-        <p className={styles.subtitle}>
-          {isFastApi
-            ? 'Выберите вакансию и отправьте резюме.'
-            : 'Выберите вакансию и отправьте резюме с ответами на вопросы.'}
-        </p>
+    <div className={styles.hero}>
+      <h1>Вакансии</h1>
+      <p>Выберите позицию по навыкам и опыту.</p>
+      <div className={styles.print} aria-hidden="true">
+        <i />
+        <i />
+        <i />
       </div>
     </div>
   );
-};
-
-export default VacanciesHeader;
+}

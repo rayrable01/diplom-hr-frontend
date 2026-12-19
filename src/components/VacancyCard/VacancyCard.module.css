@@ -13,7 +13,7 @@
 
 .card:hover {
   box-shadow: 0 6px 22px #12294b0a;
-  border-color: #c3d6f5;
+  border-color: #8da98d;
 }
 
 .logo {
@@ -21,11 +21,11 @@
   height: 46px;
   display: grid;
   place-items: center;
-  background: #ffdc49;
+  background: #dfedce;
   border-radius: 13px;
   font-size: 24px;
   font-weight: 700;
-  color: #191918;
+  color: #234a3b;
 }
 
 .mainInfo {
@@ -36,7 +36,7 @@
 }
 
 .title {
-  font-size: 20px;
+  font-size: clamp(20px, 2.2vw, 26px);
   letter-spacing: -0.4px;
 }
 
@@ -84,12 +84,16 @@
 }
 
 .salary {
+  font-variant-numeric: tabular-nums;
   font-size: 17px;
   font-weight: 600;
 }
 
 .applyButton {
-  background: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--submitButtonBg);
   border: 0;
   border-radius: 8px;
   color: white;

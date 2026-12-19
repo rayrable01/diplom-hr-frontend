@@ -12,6 +12,6 @@
 
 .routeItem a[aria-current],
 .routeItem a:hover {
-  border-color: #639aff;
+  border-color: #d6ee87;
   color: white;
 }

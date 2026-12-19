@@ -3,15 +3,14 @@
 }
 
 .container {
-  display: flex;
-  gap: 30px;
-  padding-top: 25px;
-  padding-bottom: 40px;
-  align-items: flex-start;
+  display: grid;
+  gap: 22px;
+  padding-block: 24px 60px;
 }
 
-@media (width <= 760px) {
+@media (width <= 680px) {
   .container {
-    flex-direction: column;
+    gap: 14px;
+    padding-block: 12px 32px;
   }
 }

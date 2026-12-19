@@ -25,6 +25,12 @@ export const ScoreOverview: FC<ScoreOverviewProps> = ({ score }) => {
           />
         ))}
       <h3>Обоснование оценки</h3>
+      {score.skillsMatch.method === 'react_hybrid' && (
+        <p>Оценка React-профиля и требований вакансии</p>
+      )}
+      {score.skillsMatch.requirementsScore != null && (
+        <p>Соответствие требованиям · {score.skillsMatch.requirementsScore} из 100</p>
+      )}
       {[...score.xaiPositiveFactors, ...score.xaiNegativeFactors].map((text) => (
         <p key={text}>{text}</p>
       ))}

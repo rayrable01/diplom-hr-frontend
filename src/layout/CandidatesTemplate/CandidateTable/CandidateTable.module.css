@@ -1,4 +1,7 @@
 .sheet {
+  border: 1px solid var(--controlBorder);
+  border-radius: 12px;
+  background: var(--contentBg);
   max-width: 100%;
   overflow: auto;
 }
@@ -20,7 +23,7 @@
 
 .sheet th {
   font-size: 13px;
-  background: var(--bg);
+  background: var(--blueSoft);
 }
 
 .sheet tbody tr {
@@ -61,7 +64,7 @@
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid var(--controlBorder);
-    padding: 14px 0;
+    padding: 14px;
     flex-wrap: wrap;
     gap: 8px;
   }

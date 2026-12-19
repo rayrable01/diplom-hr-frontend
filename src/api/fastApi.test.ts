@@ -6,6 +6,7 @@ import { formatSalaryRange } from '@/utils/hiring';
 describe('Контракты локального FastAPI', () => {
   it('нормализует статус и ID, сохраняет отсутствие зарплаты', () => {
     const vacancy = apiVacancySchema.parse({
+      company: 'Линия',
       id: 3,
       creatorId: 2,
       title: 'Frontend',
@@ -18,6 +19,7 @@ describe('Контракты локального FastAPI', () => {
       createdAt: '2026-12-19',
     });
     expect(vacancy).toMatchObject({
+      company: 'Линия',
       id: '3',
       creatorId: '2',
       status: 'ACTIVE',
@@ -30,6 +32,8 @@ describe('Контракты локального FastAPI', () => {
       id: 1,
       candidateId: 2,
       vacancyId: 3,
+      answers: ['Разработка', 'React', 'Тесты'],
+      technicalAnswers: ['1', '2', '3', '4', '5'],
       status: 'pending',
       createdAt: '2026-12-19',
       updatedAt: '2026-12-19',
@@ -47,7 +51,8 @@ describe('Контракты локального FastAPI', () => {
     expect(application).toMatchObject({
       candidateName: 'Иван Иванов',
       candidateEmail: 'candidate@example.com',
-      answers: [],
+      answers: ['Разработка', 'React', 'Тесты'],
+      technicalAnswers: ['1', '2', '3', '4', '5'],
     });
   });
   it('сохраняет дробный балл без демо-критериев', () => {

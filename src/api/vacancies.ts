@@ -13,28 +13,31 @@ import { baseApi } from './serviceApi/baseApiConfiguration';
 const vacanciesApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getVacancies: builder.query<VacancyResponse, VacancyParams>({
-      query: (params) => ({
-        url: '/vacancies',
-        method: 'GET',
-        params: {
-          limit: isFastApi ? 100 : 20,
-          offset: 0,
-          ...params,
-        },
-      }),
-
-      providesTags: ['Vacancies'],
-      transformResponse: (response: unknown) => {
-        return isFastApi
-          ? apiVacancySchema.array().parse(response)
-          : vacancyResponseSchema.parse(response);
+      async queryFn(params, _api, _options, fetch) {
+        const items: Vacancy[] = [];
+        const limit = params.limit ?? 100;
+        let offset = params.offset ?? 0;
+        for (;;) {
+          const response = await fetch({ url: '/vacancies', params: { ...params, limit, offset } });
+          if (response.error) return { error: response.error };
+          const page = (isFastApi ? apiVacancySchema.array() : vacancyResponseSchema).safeParse(
+            response.data,
+          );
+          if (!page.success)
+            return { error: { status: 'CUSTOM_ERROR', error: 'Некорректный ответ каталога' } };
+          items.push(...page.data);
+          if (!isFastApi || params.limit !== undefined || page.data.length < limit) break;
+          offset += limit;
+        }
+        return { data: items };
       },
+      providesTags: ['Vacancies'],
     }),
     publish: builder.mutation<Vacancy, CreateVacancyRequest>({
       query: (body) => ({
         url: '/vacancies',
         method: 'POST',
-        body: isFastApi ? { ...body, company: undefined, status: 'open' } : body,
+        body: isFastApi ? { ...body, status: 'open' } : body,
       }),
       transformResponse: (value: unknown) =>
         isFastApi ? apiVacancySchema.parse(value) : vacancySchema.parse(value),

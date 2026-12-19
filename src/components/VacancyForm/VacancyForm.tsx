@@ -1,4 +1,3 @@
-import { isFastApi } from '@/api/serviceApi/apiRouter';
 import type { FC } from 'react';
 import { useForm } from 'react-hook-form';
 import { usePublishMutation } from '@/api/vacancies';
@@ -45,12 +44,10 @@ export const VacancyForm: FC<VacancyFormProps> = ({ onSuccess }) => {
         Должность
         <input required {...register('title')} />
       </label>
-      {!isFastApi && (
-        <label>
-          Компания
-          <input required {...register('company')} />
-        </label>
-      )}
+      <label>
+        Компания
+        <input required {...register('company')} />
+      </label>
       <label>
         Описание
         <textarea required {...register('description')} />
