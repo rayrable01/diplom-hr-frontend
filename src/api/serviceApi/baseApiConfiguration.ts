@@ -8,6 +8,6 @@ export const baseApi = createApi({
     baseUrl: API_URL,
     credentials: 'include',
   }),
-  tagTypes: ['Health', 'Config', 'Auth', 'Vacancies', 'Applications', 'Resumes'],
+  tagTypes: ['Health', 'Config', 'Auth', 'Vacancies', 'Applications', 'Resumes', 'Scores'],
   endpoints: () => ({}),
 });

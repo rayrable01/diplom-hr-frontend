@@ -1,7 +1,5 @@
-import { useGetMeQuery, useLogoutMutation } from '@/api/auth';
-import { useNavigate } from 'react-router-dom';
-import { baseApi } from '@/api/serviceApi/baseApiConfiguration';
-import { useDispatch } from 'react-redux';
+import { useGetMeQuery } from '@/api/auth';
+import LogoutButton from '@/components/LogoutButton/LogoutButton';
 import type { FC } from 'react';
 import { useState } from 'react';
 import { Skeleton } from '@/ui/Skeleton/Skeleton';
@@ -19,9 +17,6 @@ export const AuthButton: FC<AuthButtonProps> = ({ isLoading }) => {
   const [isOpen, setIsModalOpen] = useState(false);
   const [authState, setAuthState] = useState<'auth' | 'register'>('auth');
   const { data: user } = useGetMeQuery();
-  const [logout, state] = useLogoutMutation();
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
 
   const titleValue = authState === 'register' ? 'Зарегистрироваться' : 'Авторизация';
 
@@ -29,25 +24,8 @@ export const AuthButton: FC<AuthButtonProps> = ({ isLoading }) => {
     return <Skeleton width="60px" height="24px" radius="4px" />;
   }
 
-  if (user)
-    return (
-      <>
-        <button
-          className={styles.button}
-          disabled={state.isLoading}
-          onClick={async () => {
-            const result = await logout();
-            if (!result.error) {
-              dispatch(baseApi.util.resetApiState());
-              navigate('/vacancies');
-            }
-          }}
-        >
-          Выйти
-        </button>
-        {state.isError && <span role="alert">Ошибка выхода</span>}
-      </>
-    );
+  if (user) return <LogoutButton className={styles.button} />;
+
   return (
     <>
       <button
@@ -61,13 +39,7 @@ export const AuthButton: FC<AuthButtonProps> = ({ isLoading }) => {
         Войти
       </button>
 
-      <Modal
-        className={styles.modalContainer}
-        isOpen={isOpen}
-        onClose={() => setIsModalOpen(false)}
-        title={titleValue}
-        size="sm"
-      >
+      <Modal isOpen={isOpen} onClose={() => setIsModalOpen(false)} title={titleValue} size="sm">
         {authState === 'register' ? (
           <RegisterTemplate
             onSwitchToLogin={setAuthState}

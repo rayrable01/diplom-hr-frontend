@@ -1,0 +1,32 @@
+.good,
+.mid,
+.low,
+.total {
+  display: inline-block;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-weight: 600;
+  min-width: 40px;
+  text-align: center;
+}
+
+.good {
+  background: #e8f8ec;
+  color: #107538;
+}
+
+.mid {
+  background: #fff4db;
+  color: #975500;
+}
+
+.low {
+  background: #ffebed;
+  color: #c42738;
+}
+
+.total {
+  background: var(--blueSoft);
+  color: var(--primary);
+  border: 1px solid #cde0ff;
+}

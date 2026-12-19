@@ -1,5 +1,6 @@
-import type { CandidateStatus } from '@/types/candidateResume';
-export const stages: Record<CandidateStatus, string> = {
+import type { Application } from '@/types/applications';
+
+export const stages: Record<Application['status'], string> = {
   pending: 'Отправлен',
   new: 'Новый',
   reviewing: 'На рассмотрении',
@@ -10,7 +11,7 @@ export const stages: Record<CandidateStatus, string> = {
   accepted: 'Принят',
   rejected: 'Отказ',
 };
-export function tags(value: string) {
+export function parseSkills(value: string) {
   return [
     ...new Set(
       value
@@ -20,6 +21,7 @@ export function tags(value: string) {
     ),
   ];
 }
-export function money(value: number) {
+
+export function formatSalary(value: number) {
   return value.toLocaleString('ru-RU') + ' ₽';
 }

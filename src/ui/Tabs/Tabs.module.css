@@ -1,0 +1,32 @@
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  border-bottom: 1px solid var(--controlBorder);
+  overflow: auto;
+}
+
+.tabs button {
+  background: transparent;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  justify-self: start;
+  font-weight: 500;
+  padding: 13px 0;
+  color: var(--textMuted);
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+}
+
+.tabs button[aria-pressed='true'] {
+  color: var(--primary);
+  border-color: currentcolor;
+}
+
+@media (width <= 680px) {
+  .tabs {
+    gap: 15px;
+    font-size: 13px;
+  }
+}

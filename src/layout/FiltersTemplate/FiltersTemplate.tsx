@@ -1,16 +1,19 @@
+import type { FC } from 'react';
 import { Search, RotateCcw } from 'lucide-react';
 import styles from './FiltersTemplate.module.css';
 
-export const FiltersTemplate = ({
-  search,
-  experience,
-  onSearch,
-  onExperience,
-}: {
+interface FiltersTemplateProps {
   search: string;
   experience: string;
   onSearch: (value: string) => void;
   onExperience: (value: string) => void;
+}
+
+export const FiltersTemplate: FC<FiltersTemplateProps> = ({
+  search,
+  experience,
+  onSearch,
+  onExperience,
 }) => {
   return (
     <aside className={styles.filtersContainer} aria-label="Фильтры вакансий">

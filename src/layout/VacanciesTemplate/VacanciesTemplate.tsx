@@ -1,19 +1,19 @@
+import type { FC } from 'react';
 import VacanciesHeader from '@/components/VacanciesHeader/VacanciesHeader';
 
 import styles from './VacanciesTemplate.module.css';
-import { useGetVacanciesQuery } from '@/api/vacanices';
+import { useGetVacanciesQuery } from '@/api/vacancies';
 import { VacanciesList } from './VacanciesList/VacanciesList';
 import { VacanciesEmptyState } from './VacanciesEmptyState/VacanciesEmptyState';
 import { VacanciesError } from './VacanciesError/VacanciesError';
 import { SpinnerLoader } from '@/ui/SpinnerLoader/SpinnerLoader';
 
-export const VacanciesTemplate = ({
-  search,
-  experience,
-}: {
+interface VacanciesTemplateProps {
   search: string;
   experience: string;
-}) => {
+}
+
+export const VacanciesTemplate: FC<VacanciesTemplateProps> = ({ search, experience }) => {
   const { data: vacancies, isLoading, isError, refetch } = useGetVacanciesQuery({});
 
   const data = vacancies?.filter(

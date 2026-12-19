@@ -1,0 +1,56 @@
+.sidebar {
+  background: var(--bg);
+  border-right: 1px solid var(--controlBorder);
+  padding: 30px 18px;
+  font-size: 14px;
+}
+
+.sidebar h3 {
+  margin: 28px 0 5px;
+  line-height: 1.45;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.sidebar small {
+  display: block;
+  color: var(--textMuted);
+  font-size: 12px;
+  margin-top: 5px;
+  font-weight: 400;
+  margin-bottom: 16px;
+}
+
+.sidebar a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 10px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.sidebar > a {
+  color: var(--textMuted);
+  padding: 0;
+}
+
+.sidebar nav {
+  margin: 28px -6px 0;
+  display: grid;
+  gap: 5px;
+  border-bottom: 1px solid var(--controlBorder);
+  padding-bottom: 25px;
+}
+
+.sidebar a[aria-current],
+.sidebar a:hover {
+  color: var(--primary);
+  background: var(--blueSoft);
+}
+
+@media (width <= 1020px) {
+  .sidebar {
+    display: none;
+  }
+}

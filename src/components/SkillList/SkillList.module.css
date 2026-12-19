@@ -1,0 +1,13 @@
+.tags {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.tags span {
+  border-radius: 6px;
+  background: var(--controlBg);
+  padding: 6px 9px;
+  font-size: 12px;
+  font-weight: 500;
+}

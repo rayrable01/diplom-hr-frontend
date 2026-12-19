@@ -1,4 +1,5 @@
 import z from 'zod';
+import { CandidateResumeResponseSchema } from './candidateResume.ts';
 
 export const questions = [
   'Какую задачу вы решали в последнем проекте и за что отвечали лично?',
@@ -16,7 +17,7 @@ export const applicationSchema = z.object({
   vacancyId: z.number(),
   answers,
   candidateId: z.number(),
-  resumeSnapshot: z.record(z.string(), z.unknown()),
+  resumeSnapshot: CandidateResumeResponseSchema,
   coverLetter: z.string().nullable().optional(),
   status: z.enum([
     'pending',
@@ -38,12 +39,14 @@ export const applicationSchema = z.object({
 
 export const changeStatusRequest = applicationSchema.pick({ status: true });
 
-export const userApplicationsResponse = z.array(applicationSchema);
-export const hrApplicationsResponse = z.array(applicationSchema);
+export const applicationsResponseSchema = applicationSchema.array();
 
-export type userApplicationsResponse = z.infer<typeof applicationSchema>;
-export type hrApplicationsResponse = z.infer<typeof applicationSchema>;
-
+export type ApplyApplicationRequest = z.infer<typeof applyApplicationRequest>;
 export type ChangeStatusRequest = z.infer<typeof changeStatusRequest>;
-
 export type Application = z.infer<typeof applicationSchema>;
+
+export interface CandidateFilters {
+  search: string;
+  status: string;
+  shortlistOnly: boolean;
+}

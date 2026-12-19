@@ -9,9 +9,9 @@ export const weightsSchema = z
 export const applicationScoreSchema = z.object({
   id: z.number(),
   applicationId: z.number(),
-  points: z.array(z.number()),
+  points: z.array(z.number().min(0).max(10)).length(criteria.length),
   weights: weightsSchema,
-  score: z.number(),
+  score: z.number().min(0).max(100),
   verdict: z.string(),
   confidence: z.number(),
   xaiPositiveFactors: z.array(z.string()),
@@ -30,4 +30,10 @@ export const allApplicationsScoreResponseSchema = z.object({
 });
 
 export type ApplicationScore = z.infer<typeof applicationScoreSchema>;
-export type allApplicationsScoreResponse = z.infer<typeof allApplicationsScoreResponseSchema>;
+export type AllApplicationsScoreResponse = z.infer<typeof allApplicationsScoreResponseSchema>;
+
+export const SHORTLIST_THRESHOLD = 75;
+export interface RankRequest {
+  id: string;
+  weights: z.infer<typeof weightsSchema>;
+}
