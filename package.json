@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:api": "vite --mode fastapi --host 127.0.0.1 --port 5174 --strictPort",
     "dev:stub": "tsx watch server/index.ts",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b --noEmit",

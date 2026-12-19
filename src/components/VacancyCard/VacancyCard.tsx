@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 import { Link } from 'react-router-dom';
-import { formatSalary } from '@/utils/hiring';
+import { formatSalaryRange } from '@/utils/hiring';
 import { CheckIcon } from 'lucide-react';
 import styles from './VacancyCard.module.css';
 import type { Vacancy } from '@/types/vacancies';
@@ -54,7 +54,7 @@ export const VacancyCard: FC<VacancyCardProps> = ({ vacancyData, applied, onAppl
       <div className={styles.actionsColumn}>
         <div className={styles.actionsTopRow}>
           <span className={styles.salary}>
-            {formatSalary(vacancyData.salaryMin)} – {formatSalary(vacancyData.salaryMax)}
+            {formatSalaryRange(vacancyData.salaryMin, vacancyData.salaryMax)}
           </span>
           {applied ? (
             <Link to="/applications">Отклик отправлен</Link>

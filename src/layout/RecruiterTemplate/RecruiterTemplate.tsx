@@ -31,9 +31,14 @@ export const RecruiterTemplate: FC<RecruiterTemplateProps> = ({ children }) => {
     currentData: scores,
     isFetching,
     isError: scoresError,
-  } = useScoresQuery(scoringEnabled && selected ? selected.id : skipToken, {
-    refetchOnMountOrArgChange: true,
-  });
+  } = useScoresQuery(
+    scoringEnabled && selected && applications
+      ? { id: selected.id, applicationIds: applications.map((item) => item.id) }
+      : skipToken,
+    {
+      refetchOnMountOrArgChange: true,
+    },
+  );
 
   if (!vacancies)
     return <p className={styles.message}>{isError ? 'Ошибка загрузки' : 'Загрузка…'}</p>;

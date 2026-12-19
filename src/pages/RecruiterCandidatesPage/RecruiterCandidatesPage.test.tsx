@@ -21,7 +21,7 @@ vi.mock('@/api/applications', () => ({
   useChangeStatusMutation: () => [changeStatus, {}],
 }));
 vi.mock('@/api/scoring', () => ({
-  useScoresQuery: (id: string) => ({ currentData: getVacancyScores(id) }),
+  useScoresQuery: ({ id }: { id: string }) => ({ currentData: getVacancyScores(id) }),
   useRankMutation: () => [rank, { reset: vi.fn() }],
 }));
 

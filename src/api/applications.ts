@@ -1,3 +1,5 @@
+import { isFastApi } from '@/api/serviceApi/apiRouter';
+import { apiApplicationSchema } from '@/types/fastApi';
 import { baseApi } from './serviceApi/baseApiConfiguration';
 import {
   applicationSchema,
@@ -7,24 +9,30 @@ import {
   type ChangeStatusRequest,
 } from '@/types/applications';
 
+const single = isFastApi ? apiApplicationSchema : applicationSchema;
+const list = isFastApi ? apiApplicationSchema.array() : applicationsResponseSchema;
 const applicationsApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     myApplications: builder.query<Application[], void>({
       query: () => '/applications/my',
-      transformResponse: (value: unknown) => applicationsResponseSchema.parse(value),
+      transformResponse: (value: unknown) => list.parse(value),
       providesTags: [{ type: 'Applications', id: 'my' }],
     }),
     applications: builder.query<Application[], string>({
       query: (id) => `/vacancies/${id}/applications`,
-      transformResponse: (value: unknown) => applicationsResponseSchema.parse(value),
+      transformResponse: (value: unknown) => list.parse(value),
       providesTags: (items, _error, id) => [
         { type: 'Applications', id: `vacancy-${id}` },
         ...(items ?? []).map(({ id }) => ({ type: 'Applications' as const, id })),
       ],
     }),
     apply: builder.mutation<Application, ApplyApplicationRequest & { id: string }>({
-      query: ({ id, ...body }) => ({ url: `/vacancies/${id}/apply`, method: 'POST', body }),
-      transformResponse: (value: unknown) => applicationSchema.parse(value),
+      query: ({ id, ...body }) => ({
+        url: `/vacancies/${id}/apply`,
+        method: 'POST',
+        body: isFastApi ? { coverLetter: body.coverLetter } : body,
+      }),
+      transformResponse: (value: unknown) => single.parse(value),
       invalidatesTags: (_result, _error, { id }) => [
         { type: 'Applications', id: 'my' },
         { type: 'Applications', id: `vacancy-${id}` },
@@ -36,7 +44,7 @@ const applicationsApi = baseApi.injectEndpoints({
         method: 'PATCH',
         body: { status },
       }),
-      transformResponse: (value: unknown) => applicationSchema.parse(value),
+      transformResponse: (value: unknown) => single.parse(value),
       invalidatesTags: (_result, _error, { id }) => [{ type: 'Applications', id }],
     }),
   }),

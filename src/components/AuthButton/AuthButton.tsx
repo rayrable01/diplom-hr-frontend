@@ -1,3 +1,4 @@
+import { isFastApi } from '@/api/serviceApi/apiRouter';
 import { useGetMeQuery } from '@/api/auth';
 import LogoutButton from '@/components/LogoutButton/LogoutButton';
 import type { FC } from 'react';
@@ -51,7 +52,7 @@ export const AuthButton: FC<AuthButtonProps> = ({ isLoading }) => {
         ) : (
           <>
             {registered && <p role="status">Аккаунт создан. Войдите с указанными данными.</p>}
-            <p>Демо-вход · пароль demo123</p>
+            <p>{isFastApi ? 'Локальный FastAPI' : 'Демо-вход'} · пароль demo123</p>
             <p>
               Соискатель — candidate@example.com
               <br />

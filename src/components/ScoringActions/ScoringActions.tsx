@@ -1,3 +1,4 @@
+import { isFastApi } from '@/api/serviceApi/apiRouter';
 import { useState, type FC } from 'react';
 import { SlidersHorizontal, Sparkles } from 'lucide-react';
 import { useRankMutation } from '@/api/scoring';
@@ -32,18 +33,20 @@ export const ScoringActions: FC<ScoringActionsProps> = ({
   return (
     <>
       <div className={styles.actions}>
-        <button
-          type="button"
-          className={controls.secondary}
-          disabled={isLoading || disabled}
-          onClick={() => {
-            reset();
-            setIsOpen(true);
-          }}
-        >
-          <SlidersHorizontal size={16} />
-          Критерии и веса
-        </button>
+        {!isFastApi && (
+          <button
+            type="button"
+            className={controls.secondary}
+            disabled={isLoading || disabled}
+            onClick={() => {
+              reset();
+              setIsOpen(true);
+            }}
+          >
+            <SlidersHorizontal size={16} />
+            Критерии и веса
+          </button>
+        )}
         <button
           type="button"
           className={controls.action}

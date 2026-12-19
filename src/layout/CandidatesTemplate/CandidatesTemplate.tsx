@@ -1,3 +1,4 @@
+import { isFastApi } from '@/api/serviceApi/apiRouter';
 import { useState, type FC } from 'react';
 import { defaultWeights, SHORTLIST_THRESHOLD } from '@/types/scoring';
 import type { VacancyResults } from '@/types/recruiter';
@@ -71,7 +72,8 @@ export const CandidatesTemplate: FC<CandidatesTemplateProps> = ({
       {!visible.length && <p>Совпадений нет</p>}
       {scoringEnabled && (
         <p>
-          Демо-оценка по резюме и заполненности анкеты. В шорт-лист попадают кандидаты с баллом от{' '}
+          {isFastApi ? 'Оценка FastAPI.' : 'Демо-оценка по резюме и заполненности анкеты.'} В
+          шорт-лист попадают кандидаты с баллом от{' '}
           {(SHORTLIST_THRESHOLD / 10).toLocaleString('ru-RU')}.
         </p>
       )}

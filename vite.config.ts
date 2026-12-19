@@ -5,11 +5,12 @@ import path from 'node:path';
 import { defineConfig } from 'vitest/config';
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  server: mode === 'fastapi' ? { proxy: { '/api': 'http://127.0.0.1:8011' } } : undefined,
   plugins: [
     react(),
     svgr(),
-    {
+    mode !== 'fastapi' && {
       name: 'local-hr-mocks',
       configureServer(server) {
         server.middlewares.use('/api', app);
@@ -43,4 +44,4 @@ export default defineConfig({
       ],
     },
   },
-});
+}));

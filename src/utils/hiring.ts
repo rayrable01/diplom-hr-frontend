@@ -25,3 +25,9 @@ export function parseSkills(value: string) {
 export function formatSalary(value: number) {
   return value.toLocaleString('ru-RU') + ' ₽';
 }
+
+export function formatSalaryRange(min: number | null, max: number | null) {
+  if (min === null) return max === null ? 'Зарплата не указана' : 'До ' + formatSalary(max);
+  if (max === null) return 'От ' + formatSalary(min);
+  return formatSalary(min) + ' – ' + formatSalary(max);
+}

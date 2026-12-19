@@ -1,3 +1,4 @@
+import { isFastApi } from '@/api/serviceApi/apiRouter';
 import { baseApi } from './serviceApi/baseApiConfiguration';
 import {
   applicationScoreSchema,
@@ -9,16 +10,29 @@ import {
 
 const scoringApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    scores: builder.query<ApplicationScore[], string>({
-      query: (id) => `/vacancies/${id}/scores`,
-      transformResponse: (value: unknown) => applicationScoreSchema.array().parse(value),
-      providesTags: (_result, _error, id) => [{ type: 'Scores', id }],
+    scores: builder.query<ApplicationScore[], { id: string; applicationIds: number[] }>({
+      async queryFn({ id, applicationIds }, _api, _options, fetch) {
+        if (!isFastApi) {
+          const result = await fetch(`/vacancies/${id}/scores`);
+          if (result.error) return { error: result.error };
+          return { data: applicationScoreSchema.array().parse(result.data) };
+        }
+        const data: ApplicationScore[] = [];
+        for (const applicationId of applicationIds) {
+          const result = await fetch(`/applications/${applicationId}/score`);
+          if (result.error?.status === 404) continue;
+          if (result.error) return { error: result.error };
+          data.push(applicationScoreSchema.parse(result.data));
+        }
+        return { data };
+      },
+      providesTags: (_result, _error, { id }) => [{ type: 'Scores', id }],
     }),
     rank: builder.mutation<AllApplicationsScoreResponse, RankRequest>({
       query: ({ id, weights }) => ({
         url: `/vacancies/${id}/score-all`,
         method: 'POST',
-        body: { weights },
+        body: isFastApi ? undefined : { weights },
       }),
       transformResponse: (value: unknown) => allApplicationsScoreResponseSchema.parse(value),
       invalidatesTags: (_result, _error, { id }) => [

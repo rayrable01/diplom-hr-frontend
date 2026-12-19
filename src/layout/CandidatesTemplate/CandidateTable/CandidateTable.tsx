@@ -1,3 +1,4 @@
+import { isFastApi } from '@/api/serviceApi/apiRouter';
 import type { FC } from 'react';
 import type { Application } from '@/types/applications';
 import { criteria, type ApplicationScore } from '@/types/scoring';
@@ -24,6 +25,7 @@ export const CandidateTable: FC<CandidateTableProps> = ({
           <th>№</th>
           <th>Кандидат</th>
           {weights &&
+            !isFastApi &&
             criteria.map((criterion, index) => (
               <th key={criterion}>
                 {criterion}

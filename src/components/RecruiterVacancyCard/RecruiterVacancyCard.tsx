@@ -3,7 +3,7 @@ import type { FC } from 'react';
 import { Archive, ArrowRight, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useArchiveMutation } from '@/api/vacancies';
-import { formatSalary } from '@/utils/hiring';
+import { formatSalaryRange } from '@/utils/hiring';
 import type { Vacancy } from '@/types/vacancies';
 import Panel from '@/ui/Panel/Panel';
 import controls from '@/ui/shared/controls.module.css';
@@ -29,7 +29,7 @@ export const RecruiterVacancyCard: FC<RecruiterVacancyCardProps> = ({ vacancy })
         <span className={controls.badge}>{isActive ? 'Опубликована' : 'В архиве'}</span>
       </div>
       <p>
-        {company} · {formatSalary(salaryMin)} – {formatSalary(salaryMax)}
+        {company} · {formatSalaryRange(salaryMin, salaryMax)}
       </p>
       <p>{requiredSkills.join(' · ')}</p>
       <div className={styles.actions}>

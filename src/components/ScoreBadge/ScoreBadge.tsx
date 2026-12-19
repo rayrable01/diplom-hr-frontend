@@ -8,11 +8,15 @@ interface ScoreBadgeProps {
 }
 
 export const ScoreBadge: FC<ScoreBadgeProps> = ({ value, total }) => {
-  if (total) return <b className={styles.total}>{value?.toFixed(1) ?? '—'}</b>;
+  const formatted = value?.toLocaleString('ru-RU', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 3,
+  });
+  if (total) return <b className={styles.total}>{formatted ?? '—'}</b>;
   if (value === undefined) return <>—</>;
   const tone =
     value >= SHORTLIST_THRESHOLD / 10 ? styles.good : value >= 5 ? styles.mid : styles.low;
-  return <b className={tone}>{value.toFixed(1)}</b>;
+  return <b className={tone}>{formatted}</b>;
 };
 
 export default ScoreBadge;

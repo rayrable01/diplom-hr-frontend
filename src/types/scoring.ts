@@ -9,8 +9,8 @@ export const weightsSchema = z
 export const applicationScoreSchema = z.object({
   id: z.number(),
   applicationId: z.number(),
-  points: z.array(z.number().min(0).max(10)).length(criteria.length),
-  weights: weightsSchema,
+  points: z.array(z.number().min(0).max(10)).length(criteria.length).optional(),
+  weights: weightsSchema.optional(),
   score: z.number().min(0).max(100),
   verdict: z.string(),
   confidence: z.number(),

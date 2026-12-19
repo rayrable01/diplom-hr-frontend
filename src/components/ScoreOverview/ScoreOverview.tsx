@@ -11,16 +11,19 @@ interface ScoreOverviewProps {
 export const ScoreOverview: FC<ScoreOverviewProps> = ({ score }) => {
   if (!score) return <p>Оцените отклики в списке кандидатов.</p>;
 
+  const { weights, points } = score;
   return (
     <Panel>
-      {criteria.map((criterion, index) => (
-        <ScoringCriterion
-          key={criterion}
-          index={index}
-          weight={score.weights[index]}
-          points={score.points[index]}
-        />
-      ))}
+      {weights &&
+        points &&
+        criteria.map((criterion, index) => (
+          <ScoringCriterion
+            key={criterion}
+            index={index}
+            weight={weights[index]}
+            points={points[index]}
+          />
+        ))}
       <h3>Обоснование оценки</h3>
       {[...score.xaiPositiveFactors, ...score.xaiNegativeFactors].map((text) => (
         <p key={text}>{text}</p>

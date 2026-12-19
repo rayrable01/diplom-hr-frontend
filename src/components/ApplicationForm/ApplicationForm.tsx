@@ -1,3 +1,4 @@
+import { isFastApi } from '@/api/serviceApi/apiRouter';
 import type { FC } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
@@ -30,14 +31,18 @@ export const ApplicationForm: FC<ApplicationFormProps> = ({ vacancyId, onSuccess
     <form className={styles.form} onSubmit={onSubmit}>
       <strong>{data.title}</strong>
       <span>{data.skills.join(' · ')}</span>
-      <b>Анкета кандидата</b>
-      <span>Вопросы необязательны. При демо-оценке учитывается доля заполненных ответов.</span>
-      {questions.map((question, index) => (
-        <label key={question}>
-          {index + 1}. {question}
-          <textarea {...register(`answers.${index}`)} />
-        </label>
-      ))}
+      {!isFastApi && (
+        <>
+          <b>Анкета кандидата</b>
+          <span>Вопросы необязательны. При демо-оценке учитывается доля заполненных ответов.</span>
+          {questions.map((question, index) => (
+            <label key={question}>
+              {index + 1}. {question}
+              <textarea {...register(`answers.${index}`)} />
+            </label>
+          ))}
+        </>
+      )}
       <label>
         Сопроводительное письмо
         <textarea {...register('coverLetter')} />

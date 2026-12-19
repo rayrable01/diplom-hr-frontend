@@ -1,3 +1,5 @@
+import { isFastApi } from '@/api/serviceApi/apiRouter';
+import { apiVacancySchema } from '@/types/fastApi';
 import {
   vacancyResponseSchema,
   vacancySchema,
@@ -15,7 +17,7 @@ const vacanciesApi = baseApi.injectEndpoints({
         url: '/vacancies',
         method: 'GET',
         params: {
-          limit: 20,
+          limit: isFastApi ? 100 : 20,
           offset: 0,
           ...params,
         },
@@ -23,17 +25,24 @@ const vacanciesApi = baseApi.injectEndpoints({
 
       providesTags: ['Vacancies'],
       transformResponse: (response: unknown) => {
-        return vacancyResponseSchema.parse(response);
+        return isFastApi
+          ? apiVacancySchema.array().parse(response)
+          : vacancyResponseSchema.parse(response);
       },
     }),
     publish: builder.mutation<Vacancy, CreateVacancyRequest>({
-      query: (body) => ({ url: '/vacancies', method: 'POST', body }),
-      transformResponse: (value: unknown) => vacancySchema.parse(value),
+      query: (body) => ({
+        url: '/vacancies',
+        method: 'POST',
+        body: isFastApi ? { ...body, company: undefined, status: 'open' } : body,
+      }),
+      transformResponse: (value: unknown) =>
+        isFastApi ? apiVacancySchema.parse(value) : vacancySchema.parse(value),
       invalidatesTags: ['Vacancies'],
     }),
-    archive: builder.mutation<Vacancy, string>({
+    archive: builder.mutation<void, string>({
       query: (id) => ({ url: `/vacancies/${id}`, method: 'DELETE' }),
-      transformResponse: (value: unknown) => vacancySchema.parse(value),
+      transformResponse: () => undefined,
       invalidatesTags: ['Vacancies'],
     }),
   }),

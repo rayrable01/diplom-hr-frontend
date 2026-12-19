@@ -17,7 +17,11 @@ export const applicationSchema = z.object({
   vacancyId: z.number(),
   answers,
   candidateId: z.number(),
-  resumeSnapshot: CandidateResumeResponseSchema,
+  resumeSnapshot: CandidateResumeResponseSchema.omit({
+    id: true,
+    userId: true,
+    updatedAt: true,
+  }).passthrough(),
   coverLetter: z.string().nullable().optional(),
   status: z.enum([
     'pending',
