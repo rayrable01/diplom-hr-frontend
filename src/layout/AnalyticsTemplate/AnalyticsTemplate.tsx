@@ -1,5 +1,3 @@
-import { useVacancyStatsQuery } from '@/api/stats';
-import { isFastApi } from '@/api/serviceApi/apiRouter';
 import type { FC } from 'react';
 import { Inbox, ChartColumn, ListChecks, Users } from 'lucide-react';
 import AnalyticMetricCard from '@/components/AnalyticMetricCard/AnalyticMetricCard';
@@ -14,16 +12,7 @@ interface AnalyticsTemplateProps {
 
 export const AnalyticsTemplate: FC<AnalyticsTemplateProps> = ({ results }) => {
   const { applications, scores } = results;
-  const stats = useVacancyStatsQuery(results.vacancyId, { skip: !isFastApi });
-  const summary = stats.currentData;
-  const metrics = summary
-    ? {
-        applications: summary.total,
-        evaluated: summary.scored,
-        shortlisted: summary.shortlistCount,
-        average: summary.averageScore == null ? '—' : (summary.averageScore / 10).toFixed(1),
-      }
-    : getHiringMetrics(applications, scores);
+  const metrics = getHiringMetrics(applications, scores);
 
   return (
     <>

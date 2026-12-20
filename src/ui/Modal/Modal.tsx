@@ -1,4 +1,4 @@
-import { useEffect, useRef, useId, type ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import clsx from 'clsx';
 import { X } from 'lucide-react';
@@ -27,46 +27,10 @@ export const Modal = ({
   className,
   ariaLabel,
 }: ModalProps) => {
-  const content = useRef<HTMLDivElement>(null);
-  const titleId = useId();
-  useEffect(() => {
-    if (!isOpen) return;
-    const previous = document.activeElement;
-    content.current?.focus();
-    return () => {
-      if (previous instanceof HTMLElement && previous.isConnected) previous.focus();
-    };
-  }, [isOpen]);
   useEffect(() => {
     if (!isOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      const panel = content.current;
-      if (
-        !panel ||
-        panel.closest('[role="dialog"]') !==
-          Array.from(document.querySelectorAll('[role="dialog"]')).at(-1)
-      )
-        return;
-      if (e.key === 'Tab') {
-        const elements = Array.from(
-          panel.querySelectorAll<HTMLElement>(
-            'button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), summary, [tabindex="0"]',
-          ),
-        ).filter((element) => element.getClientRects().length > 0);
-        const first = elements[0],
-          last = elements.at(-1);
-        if (
-          e.shiftKey &&
-          (document.activeElement === first || document.activeElement === content.current)
-        ) {
-          e.preventDefault();
-          last?.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first?.focus();
-        }
-      }
       if (e.key === 'Escape') {
         onClose();
       }
@@ -86,18 +50,18 @@ export const Modal = ({
     return null;
   }
 
+  const titleId = typeof title === 'string' ? 'modal-title' : undefined;
+
   return createPortal(
     <div
       className={styles.overlay}
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-labelledby={title ? titleId : undefined}
+      aria-labelledby={titleId}
       aria-label={ariaLabel}
     >
       <div
-        ref={content}
-        tabIndex={-1}
         className={clsx(styles.content, styles[size], className)}
         onClick={(e) => e.stopPropagation()}
       >

@@ -16,8 +16,8 @@
   width: 52px;
   height: 52px;
   border-radius: 12px;
-  background-color: var(--blueSoft);
-  color: var(--primary);
+  background-color: rgb(37 99 235 / 10%);
+  color: #2563eb;
   flex-shrink: 0;
 }
 
@@ -40,8 +40,7 @@
 }
 
 .value {
-  font-variant-numeric: tabular-nums;
-  font-size: 32px;
+  font-size: 26px;
   font-weight: 800;
   color: var(--text);
   line-height: 1;

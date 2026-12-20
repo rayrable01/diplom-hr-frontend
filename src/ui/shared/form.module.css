@@ -38,18 +38,3 @@
 .form textarea:focus {
   border-color: var(--primary);
 }
-
-.form details {
-  padding: 14px;
-  border: 1px solid var(--controlBorder);
-  border-radius: 9px;
-}
-
-.form details summary {
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.form details label {
-  margin-top: 16px;
-}

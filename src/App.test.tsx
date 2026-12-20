@@ -15,6 +15,6 @@ describe('App', () => {
       </Provider>,
     );
     expect(screen.getByRole('banner')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Отбор/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /HeadHunter/i })).toBeInTheDocument();
   });
 });

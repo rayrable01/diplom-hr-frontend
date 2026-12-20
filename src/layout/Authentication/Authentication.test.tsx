@@ -17,7 +17,7 @@ const openApp = async (path = '/vacancies') => {
       </MemoryRouter>
     </Provider>,
   );
-  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: 'Понятно' }));
   return user;
 };
 

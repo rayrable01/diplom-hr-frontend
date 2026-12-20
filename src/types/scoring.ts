@@ -17,8 +17,6 @@ export const applicationScoreSchema = z.object({
   xaiPositiveFactors: z.array(z.string()),
   xaiNegativeFactors: z.array(z.string()),
   skillsMatch: z.object({
-    method: z.string().optional(),
-    requirementsScore: z.number().nullish(),
     matched: z.array(z.string()),
     missing: z.array(z.string()),
   }),

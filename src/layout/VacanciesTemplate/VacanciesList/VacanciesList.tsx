@@ -2,7 +2,6 @@ import { useState, type FC } from 'react';
 import { useGetMeQuery } from '@/api/auth';
 import { useMyApplicationsQuery } from '@/api/applications';
 import VacancyCard from '@/components/VacancyCard/VacancyCard';
-import AuthForm from '@/layout/Authentication/AuthForm';
 import ApplicationForm from '@/components/ApplicationForm/ApplicationForm';
 import type { Vacancy } from '@/types/vacancies';
 import Modal from '@/ui/Modal/Modal';
@@ -39,10 +38,7 @@ export const VacanciesList: FC<VacanciesListProps> = ({ vacanciesList }) => {
           {user ? (
             <ApplicationForm vacancyId={selected.id} onSuccess={closeModal} />
           ) : (
-            <>
-              <p>Войдите, чтобы откликнуться на эту вакансию.</p>
-              <AuthForm onLogin={() => undefined} />
-            </>
+            <p>Войдите через кнопку «Войти» в шапке сайта, чтобы отправить отклик.</p>
           )}
         </Modal>
       )}

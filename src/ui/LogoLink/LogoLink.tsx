@@ -1,6 +1,7 @@
 import type { AnchorHTMLAttributes } from 'react';
 import { Link } from 'react-router-dom';
 import clsx from 'clsx';
+import HhLogo from '@/assets/hh.ru__min_a2bc1a7ab3780dd0.svg?react';
 import styles from './LogoLink.module.css';
 
 export interface LogoLinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> {
@@ -12,7 +13,7 @@ export interface LogoLinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorEleme
 export const LogoLink = ({
   to = '/vacancies',
   className,
-  ariaLabel = 'Отбор — Главная страница вакансий',
+  ariaLabel = 'HeadHunter — Главная страница вакансий',
   ...restProps
 }: LogoLinkProps) => {
   return (
@@ -22,8 +23,7 @@ export const LogoLink = ({
       aria-label={ariaLabel}
       {...restProps}
     >
-      <span className={styles.mark} aria-hidden="true" />
-      Отбор
+      <HhLogo className={styles.icon} aria-hidden="true" />
     </Link>
   );
 };

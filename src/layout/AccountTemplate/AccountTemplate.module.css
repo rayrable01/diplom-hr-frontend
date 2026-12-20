@@ -11,21 +11,3 @@
 .page a:hover {
   text-decoration: underline;
 }
-
-.page > header {
-  background: var(--headerBg);
-  color: #fff9e9;
-  padding: clamp(20px, 4vw, 40px);
-  border-radius: 16px;
-}
-
-.page > header h1 {
-  font-family: Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(32px, 4vw, 50px);
-}
-
-.page > header button {
-  background: #d5ec99;
-  color: #1e402e;
-}

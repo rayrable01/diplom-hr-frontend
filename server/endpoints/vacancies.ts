@@ -9,14 +9,11 @@ const vacanciesRouter = Router();
 
 vacanciesRouter.get('/vacancies', (req, res) => {
   const user = current(req);
-  const visible = vacanciesMock.filter(
-    (v) => v.status === 'ACTIVE' || (user?.role === 'hr' && v.creatorId === String(user.id)),
-  );
-  if (user?.role !== 'hr') return res.json(visible);
+  if (user?.role !== 'hr') return res.json(vacanciesMock);
 
   const counts = countApplicationsByVacancy();
   res.json(
-    visible.map((vacancy) =>
+    vacanciesMock.map((vacancy) =>
       vacancy.creatorId === String(user.id)
         ? { ...vacancy, applicationsCount: counts.get(vacancy.id) ?? 0 }
         : vacancy,

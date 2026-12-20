@@ -1,3 +1,4 @@
+import { isFastApi } from '@/api/serviceApi/apiRouter';
 import { type FC, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import type { Application } from '@/types/applications';
@@ -48,17 +49,22 @@ export const CandidateDetails: FC<CandidateDetailsProps> = ({ application, score
               <progress aria-label="Итоговая оценка" value={score.score} max={100} />
             </Panel>
           )}
-
-          <Tabs>
-            <button type="button" aria-pressed={!showAnswers} onClick={() => setShowAnswers(false)}>
-              Обзор оценки
-            </button>
-            <button type="button" aria-pressed={showAnswers} onClick={() => setShowAnswers(true)}>
-              Ответы кандидата
-            </button>
-          </Tabs>
+          {!isFastApi && (
+            <Tabs>
+              <button
+                type="button"
+                aria-pressed={!showAnswers}
+                onClick={() => setShowAnswers(false)}
+              >
+                Обзор оценки
+              </button>
+              <button type="button" aria-pressed={showAnswers} onClick={() => setShowAnswers(true)}>
+                Ответы кандидата
+              </button>
+            </Tabs>
+          )}
           {showAnswers ? (
-            <CandidateAnswers application={application} />
+            <CandidateAnswers answers={application.answers} />
           ) : (
             <ScoreOverview score={score} />
           )}

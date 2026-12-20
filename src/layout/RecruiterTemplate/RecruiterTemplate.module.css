@@ -3,7 +3,7 @@
   grid-template-columns: 235px minmax(0, 1fr);
   max-width: 1640px;
   margin: auto;
-  background: var(--bg);
+  background: var(--contentBg);
   min-height: calc(100vh - 64px);
 }
 
@@ -26,12 +26,11 @@
 .picker {
   justify-self: start;
   max-width: 100%;
-  background: var(--contentBg);
-  border: 1px solid var(--controlBorder);
-  border-radius: 8px;
+  background: transparent;
+  border: 0;
   color: var(--textMuted);
   font-size: 13px;
-  padding: 8px 12px;
+  padding: 0;
   cursor: pointer;
 }
 

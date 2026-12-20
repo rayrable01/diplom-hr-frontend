@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useGetMeQuery } from '@/api/auth';
 import { Navigate } from 'react-router-dom';
-import VacanciesHeader from '@/components/VacanciesHeader/VacanciesHeader';
 import Container from '@/ui/Container/Container';
 import styles from './VacanciesPage.module.css';
 import { FiltersTemplate } from '@/layout/FiltersTemplate/FiltersTemplate';
@@ -15,7 +14,6 @@ const VacanciesPage = () => {
   return (
     <section className={styles.section}>
       <Container className={styles.container}>
-        <VacanciesHeader />
         <FiltersTemplate {...{ search, onSearch, experience, onExperience }} />
         <VacanciesTemplate search={search} experience={experience} />
       </Container>

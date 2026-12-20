@@ -22,7 +22,7 @@
 }
 
 article.card:hover {
-  border-color: var(--primary);
+  border-color: #b4cdfc;
 }
 
 article.card h2 {

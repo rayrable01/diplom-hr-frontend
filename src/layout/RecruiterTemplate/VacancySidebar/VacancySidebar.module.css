@@ -1,5 +1,5 @@
 .sidebar {
-  background: var(--contentBg);
+  background: var(--bg);
   border-right: 1px solid var(--controlBorder);
   padding: 30px 18px;
   font-size: 14px;
@@ -51,25 +51,6 @@
 
 @media (width <= 1020px) {
   .sidebar {
-    display: block;
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--controlBorder);
-  }
-
-  .sidebar > :not(nav) {
     display: none;
-  }
-
-  .sidebar nav {
-    display: flex;
-    flex-wrap: wrap;
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-
-  .sidebar nav a {
-    padding: 7px;
-    font-size: 13px;
   }
 }

@@ -13,28 +13,3 @@
   gap: 16px;
   width: 100%;
 }
-
-.results {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.results h2 {
-  font-size: clamp(18px, 2.4vw, 25px);
-}
-
-.results small {
-  background: var(--blueSoft);
-  color: var(--primary);
-  padding: 2px 9px;
-  font-size: 14px;
-  border-radius: 20px;
-  vertical-align: middle;
-}
-
-.results select {
-  font-size: 13px;
-}
