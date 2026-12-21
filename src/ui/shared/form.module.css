@@ -1,0 +1,40 @@
+.form {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 850px;
+}
+
+.form label {
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  min-width: 0;
+}
+
+.form input,
+.form textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 12px 14px;
+  border: 1px solid var(--controlBorder);
+  border-radius: 10px;
+  background: var(--contentBg);
+  color: var(--text);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.form textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.form input:focus,
+.form textarea:focus {
+  border-color: var(--primary);
+}

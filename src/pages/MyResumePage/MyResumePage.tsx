@@ -1,26 +1,19 @@
-import Container from '@/ui/Container/Container';
-import ResumeViewCard from '@/components/ResumeViewCard/ResumeViewCard';
-import styles from './MyResumePage.module.css';
+import { useResumeQuery } from '@/api/resumes';
+import AccountTemplate from '@/layout/AccountTemplate/AccountTemplate';
+import ResumeForm from '@/components/ResumeForm/ResumeForm';
+import Panel from '@/ui/Panel/Panel';
 
 const MyResumePage = () => {
-  return (
-    <section className={styles.section}>
-      <Container className={styles.container}>
-        <header className={styles.header}>
-          <div className={styles.titleSection}>
-            <h1 className={styles.mainTitle}>Мои резюме</h1>
-            <p className={styles.subtitle}>
-              Управляйте вашими резюме и отслеживайте их видимость для рекрутеров
-            </p>
-          </div>
-          <button type="button" className={styles.createButton}>
-            + Создать новое резюме
-          </button>
-        </header>
+  const { data: resume, isError } = useResumeQuery();
 
-        <ResumeViewCard />
-      </Container>
-    </section>
+  return (
+    <AccountTemplate title="Моё резюме">
+      <Panel as="div">
+        {isError && 'Не удалось загрузить резюме'}
+        {!isError && resume === undefined && 'Загрузка…'}
+        {resume !== undefined && <ResumeForm resume={resume} />}
+      </Panel>
+    </AccountTemplate>
   );
 };
 

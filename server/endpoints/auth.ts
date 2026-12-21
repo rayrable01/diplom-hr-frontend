@@ -1,18 +1,12 @@
-import { Router, type Request, type Response } from 'express';
-import type { User } from '../../src/types/auth';
-
-const authRouter = Router();
-
-const mockUser: User = {
-  id: 1,
-  email: 'candidate@example.com',
-  role: 'candidate',
-  fullName: 'Иван Иванов',
-  createdAt: '2026-03-01T12:00:00.000Z',
-};
-
-authRouter.get(['/auth/me', '/api/auth/me'], (_req: Request, res: Response) => {
-  return res.status(200).json(mockUser);
+import { Router } from 'express';
+import { current, logout } from '../session.ts';
+const router = Router();
+router.get(['/auth/me', '/api/auth/me'], (req, res) => {
+  const user = current(req);
+  res.status(user ? 200 : 401).json(user ?? null);
 });
-
-export default authRouter;
+router.post('/auth/logout', (req, res) => {
+  logout(req);
+  res.clearCookie('demoSession').sendStatus(204);
+});
+export default router;

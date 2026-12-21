@@ -1,8 +1,11 @@
 .list {
   display: flex;
   align-items: center;
-  width: 100%;
-  gap: 50px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  gap: clamp(18px, 3vw, 50px);
 }
 
 .skeletonItem {

@@ -1,0 +1,46 @@
+.identity {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.identity small {
+  display: block;
+  color: var(--textMuted);
+  font-size: 12px;
+  margin-top: 5px;
+  font-weight: 400;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: #dfecff;
+  color: #2156c0;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.avatar[data-tone='1'] {
+  background: #e2f5ee;
+  color: #087155;
+}
+
+.avatar[data-tone='2'] {
+  background: #ffead5;
+  color: #994610;
+}
+
+.avatar[data-tone='3'] {
+  background: #eee5ff;
+  color: #7740ae;
+}
+
+@media (width <= 680px) {
+  .identity {
+    white-space: normal;
+  }
+}

@@ -1,1 +1,3 @@
-export const API_URL = import.meta.env.DEV ? '/api' : import.meta.env.VITE_HR_API;
+export const API_URL = '/api';
+
+export const isFastApi = import.meta.env.MODE === 'fastapi';

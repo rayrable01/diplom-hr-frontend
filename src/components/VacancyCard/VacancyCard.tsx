@@ -1,26 +1,22 @@
 import type { FC } from 'react';
-import { MapPin, Heart, CheckIcon } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { formatSalaryRange } from '@/utils/hiring';
+import { CheckIcon } from 'lucide-react';
 import styles from './VacancyCard.module.css';
 import type { Vacancy } from '@/types/vacancies';
 
 export interface VacancyCardProps {
   vacancyData: Vacancy;
+  applied: boolean;
+  onApply: (vacancy: Vacancy) => void;
 }
 
-export const VacancyCard: FC<VacancyCardProps> = ({ vacancyData }) => {
+export const VacancyCard: FC<VacancyCardProps> = ({ vacancyData, applied, onApply }) => {
   const firstLetter = vacancyData.company[0];
 
   return (
     <article className={styles.card}>
-      <div
-        className={styles.logo}
-        style={{
-          backgroundColor: 'red',
-          color: 'white',
-          borderRadius: 'red',
-        }}
-        aria-hidden="true"
-      >
+      <div className={styles.logo} aria-hidden="true">
         {firstLetter}
       </div>
 
@@ -34,15 +30,17 @@ export const VacancyCard: FC<VacancyCardProps> = ({ vacancyData }) => {
         </div>
 
         <div className={styles.metaRow}>
-          <div className={styles.metaItem}>
-            <span>Москва</span>
-            <MapPin size={14} />
-          </div>
-          <span className={styles.metaDot}>•</span>
-          <span>от {vacancyData.requiredExperienceInYears} года опыта</span>
+          <span>
+            {vacancyData.requiredExperienceInYears
+              ? 'Опыт от ' + vacancyData.requiredExperienceInYears + ' г.'
+              : 'Без опыта'}
+          </span>
         </div>
 
-        {/* Теги технологий */}
+        <details>
+          <summary>Описание вакансии</summary>
+          <p>{vacancyData.description}</p>
+        </details>
         <div className={styles.tagsRow}>
           {vacancyData.requiredSkills.map((tag) => (
             <span key={tag} className={styles.tag}>
@@ -55,13 +53,20 @@ export const VacancyCard: FC<VacancyCardProps> = ({ vacancyData }) => {
       {/* Колонка действий и зарплаты */}
       <div className={styles.actionsColumn}>
         <div className={styles.actionsTopRow}>
-          <span className={styles.salary}>{vacancyData.salaryMax} руб.</span>
-          <button type="button" className={styles.favoriteButton} aria-label="Добавить в избранное">
-            <Heart size={20} />
-          </button>
-          <button type="button" className={styles.applyButton}>
-            Откликнуться
-          </button>
+          <span className={styles.salary}>
+            {formatSalaryRange(vacancyData.salaryMin, vacancyData.salaryMax)}
+          </span>
+          {applied ? (
+            <Link to="/applications">Отклик отправлен</Link>
+          ) : (
+            <button
+              type="button"
+              className={styles.applyButton}
+              onClick={() => onApply(vacancyData)}
+            >
+              Откликнуться
+            </button>
+          )}
         </div>
       </div>
     </article>

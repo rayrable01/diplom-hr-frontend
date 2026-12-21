@@ -1,24 +1,28 @@
 import z from 'zod';
+import { CandidateResumeResponseSchema } from './candidateResume.ts';
 
+export const questions = [
+  'Какую задачу вы решали в последнем проекте и за что отвечали лично?',
+  'Какие технологии из вакансии вы применяли на практике? Приведите пример.',
+  'Как вы проверили результат своей работы?',
+];
+const answers = z.array(z.string().trim()).length(questions.length);
 export const applyApplicationRequest = z.object({
+  answers,
   coverLetter: z.string(),
 });
 
 export const applicationSchema = z.object({
   id: z.number(),
   vacancyId: z.number(),
+  answers,
   candidateId: z.number(),
-  resumeSnapshot: z.record(z.string(), z.unknown()),
+  resumeSnapshot: CandidateResumeResponseSchema.omit({
+    id: true,
+    userId: true,
+    updatedAt: true,
+  }).passthrough(),
   coverLetter: z.string().nullable().optional(),
-  status: z.string(),
-  createdAt: z.string(),
-  updatedAt: z.string(),
-  vacancyTitle: z.string(),
-  candidateName: z.string(),
-  candidateEmail: z.string(),
-});
-
-export const changeStatusRequest = z.object({
   status: z.enum([
     'pending',
     'new',
@@ -30,12 +34,23 @@ export const changeStatusRequest = z.object({
     'accepted',
     'rejected',
   ]),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+  vacancyTitle: z.string(),
+  candidateName: z.string(),
+  candidateEmail: z.string(),
 });
 
-export const userApplicationsResponse = z.array(applicationSchema);
-export const hrApplicationsResponse = z.array(applicationSchema);
+export const changeStatusRequest = applicationSchema.pick({ status: true });
 
-export type userApplicationsResponse = z.infer<typeof applicationSchema>;
-export type hrApplicationsResponse = z.infer<typeof applicationSchema>;
+export const applicationsResponseSchema = applicationSchema.array();
 
+export type ApplyApplicationRequest = z.infer<typeof applyApplicationRequest>;
 export type ChangeStatusRequest = z.infer<typeof changeStatusRequest>;
+export type Application = z.infer<typeof applicationSchema>;
+
+export interface CandidateFilters {
+  search: string;
+  status: string;
+  shortlistOnly: boolean;
+}

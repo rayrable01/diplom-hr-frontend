@@ -14,14 +14,14 @@ export const routes: RouteConfig[] = [
   {
     path: '/vacancies',
     component: lazy(() => import('@/pages/VacanciesPage/VacanciesPage')),
-    title: 'Список доступных вакансий',
+    title: 'Вакансии',
     role: 'candidate',
     isPublic: true,
   },
   {
     path: '/my-resume',
     component: lazy(() => import('@/pages/MyResumePage/MyResumePage')),
-    title: 'Мои резюме',
+    title: 'Моё резюме',
     role: 'candidate',
   },
   {

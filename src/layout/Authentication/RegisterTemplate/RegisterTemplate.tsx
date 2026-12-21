@@ -36,7 +36,7 @@ export const RegisterTemplate: FC<RegisterTemplateProps> = ({
     mode: 'onBlur',
   });
 
-  const [registerUser, { isLoading }] = useRegisterMutation();
+  const [registerUser, { isLoading, isError }] = useRegisterMutation();
 
   const selectedRole = useWatch({ control, name: 'role' }) ?? 'candidate';
 
@@ -53,7 +53,11 @@ export const RegisterTemplate: FC<RegisterTemplateProps> = ({
       role: values.role,
     };
 
-    await registerUser(request).unwrap();
+    try {
+      await registerUser(request).unwrap();
+    } catch {
+      return;
+    }
 
     onModalOpen(false);
   };
@@ -171,6 +175,7 @@ export const RegisterTemplate: FC<RegisterTemplateProps> = ({
           </button>
         </div>
       )}
+      {isError && <p role="alert">Проверьте данные. Возможно, почта уже зарегистрирована.</p>}
     </form>
   );
 };

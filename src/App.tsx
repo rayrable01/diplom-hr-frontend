@@ -10,7 +10,10 @@ import { useGetConfigQuery } from './api/serviceApi/config';
 import { ConfidentialModal } from './layout/ConfidentialModal/ConfidentialModal';
 
 function App() {
-  const { data: user, isLoading } = useGetMeQuery();
+  const { data: user, isLoading } = useGetMeQuery(undefined, {
+    refetchOnFocus: true,
+    refetchOnReconnect: true,
+  });
   const { isError } = useCheckHealthQuery(undefined, { pollingInterval: 5000 });
   const { isLoading: isConfigLoading } = useGetConfigQuery();
 

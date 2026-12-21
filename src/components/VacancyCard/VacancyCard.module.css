@@ -1,172 +1,126 @@
 .card {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 18px;
   padding: 24px;
-  background-color: var(--contentBg);
   border: 1px solid var(--controlBorder);
-  border-radius: 16px;
+  border-radius: 14px;
+  background: var(--contentBg);
   transition:
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
+    box-shadow 0.2s,
+    border-color 0.2s;
 }
 
 .card:hover {
-  box-shadow: 0 6px 20px rgb(0 0 0 / 5%);
-  border-color: #cbd5e1;
+  box-shadow: 0 6px 22px #12294b0a;
+  border-color: #c3d6f5;
 }
 
 .logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  font-size: 20px;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: #ffdc49;
+  border-radius: 13px;
+  font-size: 24px;
   font-weight: 700;
-  color: #fff;
-  flex-shrink: 0;
+  color: #191918;
 }
 
 .mainInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .title {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text);
-  margin: 0;
-  line-height: 1.3;
-  cursor: pointer;
-  transition: color 0.15s ease;
+  font-size: 20px;
+  letter-spacing: -0.4px;
 }
 
-.title:hover {
-  color: #2563eb;
-}
-
-.companyRow {
+.companyRow,
+.tagsRow {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
-  color: var(--text);
+  flex-wrap: wrap;
+}
+
+.companyRow svg,
+.mainInfo summary,
+.actionsColumn a {
+  color: var(--primary);
+}
+
+.metaRow,
+.mainInfo p {
+  color: var(--textMuted);
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.mainInfo summary {
+  cursor: pointer;
   font-weight: 500;
-}
-
-.verifiedIcon {
-  color: #2563eb;
-  fill: #2563eb;
-}
-
-.metaRow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--textMuted);
-  margin-top: 2px;
-}
-
-.metaItem {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.metaDot {
-  color: var(--textMuted);
 }
 
 .tagsRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
+  margin-top: 5px;
 }
 
 .tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  background-color: var(--controlBg);
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 500;
+  background: var(--controlBg);
+  padding: 6px 9px;
   border-radius: 6px;
-}
-
-.actionsColumn {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
-  flex-shrink: 0;
+  font-size: 12px;
 }
 
 .actionsTopRow {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  display: grid;
+  justify-items: end;
+  gap: 22px;
 }
 
 .salary {
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--text);
-  white-space: nowrap;
-}
-
-.favoriteButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  background: transparent;
-  border: none;
-  color: var(--textMuted);
-  border-radius: 8px;
-  transition:
-    color 0.15s ease,
-    background-color 0.15s ease;
-}
-
-.favoriteButton:hover {
-  color: #ef4444;
-  background-color: var(--controlBg);
+  font-size: 17px;
+  font-weight: 600;
 }
 
 .applyButton {
-  padding: 10px 22px;
-  background-color: #2563eb;
-  color: #fff;
-  border: none;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: background-color 0.2s ease;
+  background: var(--primary);
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  font: inherit;
+  font-weight: 500;
+  padding: 12px 21px;
 }
 
 .applyButton:hover {
-  background-color: #1d4ed8;
+  background: var(--submitButtonHover);
 }
 
-.quickBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  border-radius: 20px;
-  background-color: rgb(34 197 94 / 10%);
-  color: #16a34a;
-  font-size: 12px;
-  font-weight: 600;
+@media (width <= 980px) {
+  .card {
+    grid-template-columns: auto 1fr;
+    padding: 16px;
+  }
+
+  .actionsColumn {
+    grid-column: 1/-1;
+  }
+
+  .actionsTopRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .salary {
+    font-size: 15px;
+  }
 }

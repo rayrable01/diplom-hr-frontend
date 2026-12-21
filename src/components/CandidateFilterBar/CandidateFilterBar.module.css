@@ -1,0 +1,26 @@
+.tools {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  position: relative;
+  flex: 1;
+  max-width: 370px;
+  min-width: min(100%, 210px);
+}
+
+.search svg {
+  position: absolute;
+  left: 13px;
+  color: var(--textMuted);
+}
+
+.search .input {
+  padding-left: 40px;
+  width: 100%;
+}

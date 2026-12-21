@@ -1,0 +1,47 @@
+.shell {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  max-width: 1640px;
+  margin: auto;
+  background: var(--contentBg);
+  min-height: calc(100vh - 64px);
+}
+
+.content {
+  padding: 28px clamp(18px, 2.4vw, 46px) 60px;
+}
+
+.content > p,
+.message {
+  margin: 0;
+  color: var(--textMuted);
+  line-height: 1.55;
+  font-size: 14px;
+}
+
+.message {
+  padding: 32px 0;
+}
+
+.picker {
+  justify-self: start;
+  max-width: 100%;
+  background: transparent;
+  border: 0;
+  color: var(--textMuted);
+  font-size: 13px;
+  padding: 0;
+  cursor: pointer;
+}
+
+@media (width <= 1020px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width <= 680px) {
+  .content {
+    padding: 18px 14px;
+  }
+}

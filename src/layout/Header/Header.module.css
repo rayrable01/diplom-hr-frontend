@@ -1,12 +1,26 @@
 .header {
-  width: 100%;
-  background-color: var(--headerBg);
-  border-bottom: 1px solid var(--controlBorder);
+  background: var(--headerBg);
+  color: #fff;
 }
 
 .headerContainer {
   display: flex;
   align-items: center;
-  height: 64px;
-  gap: 25px;
+  gap: clamp(16px, 2.6vw, 42px);
+  padding-inline: 24px;
+  min-height: 64px;
+}
+
+@media (width<=700px) {
+  .headerContainer {
+    flex-wrap: wrap;
+    gap: 0;
+    justify-content: space-between;
+    padding: 10px 16px 0;
+  }
+
+  .headerContainer ul {
+    order: 3;
+    flex-basis: 100%;
+  }
 }

@@ -1,7 +1,13 @@
 .button {
-  background-color: transparent;
-  border: none;
-  color: var(--headerText);
-  font-size: 16px;
+  background: transparent;
+  border: 1px solid #737880;
+  border-radius: 9px;
+  color: white;
+  font: inherit;
+  padding: 8px 18px;
   font-weight: 500;
+}
+
+.button:hover {
+  background: #ffffff24;
 }

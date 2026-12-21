@@ -201,3 +201,12 @@
 .applyButton:hover {
   background-color: #1d4ed8;
 }
+
+@media (width <= 760px) {
+  .filtersContainer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    position: static;
+  }
+}

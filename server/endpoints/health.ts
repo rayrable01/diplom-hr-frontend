@@ -1,5 +1,5 @@
 import { Router, type Request, type Response } from 'express';
-import { type HealthPositiveResponse, type HealthBadResponse } from '../../src/types/types';
+import { type HealthPositiveResponse, type HealthBadResponse } from '../../src/types/types.ts';
 
 const healthRouter = Router();
 
