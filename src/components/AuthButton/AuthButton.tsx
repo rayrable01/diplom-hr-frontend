@@ -1,8 +1,8 @@
 import { lazy, Suspense, useState } from 'react';
-import { useDispatch } from 'react-redux';
 import { useNavigate, Link } from 'react-router-dom';
 import { LogOut } from 'lucide-react';
-import { authApi, useLogoutMutation, useGetMeQuery } from '@/api/auth';
+import { useLogoutMutation, useGetMeQuery } from '@/api/auth';
+import { useSessionSync } from '@/hooks/useSessionSync';
 import type { User } from '@/types/auth';
 import { initials } from '@/utils/display';
 import { Skeleton } from '@/ui/Skeleton/Skeleton';
@@ -27,16 +27,14 @@ interface Props {
 
 export const AuthButton = ({ isLoading }: Props) => {
   const navigate = useNavigate();
-  const dispatch = useDispatch();
+  const changeSession = useSessionSync();
   const { data: user } = useGetMeQuery();
   const [logout, logoutState] = useLogoutMutation();
 
   const [dialog, setDialog] = useState<'auth' | 'register' | null>(null);
 
   const handleAuthenticated = (account: User) => {
-    dispatch(
-      authApi.util.upsertQueryEntries([{ endpointName: 'getMe', arg: undefined, value: account }]),
-    );
+    changeSession(account);
     setDialog(null);
     navigate(account.role === 'hr' ? '/recruiter/vacancies' : '/vacancies', { replace: true });
   };
@@ -44,9 +42,9 @@ export const AuthButton = ({ isLoading }: Props) => {
   const handleLogout = async () => {
     const result = await logout();
 
-    if ('error' in result) return;
+    if (result.error) return;
 
-    dispatch(authApi.util.resetApiState());
+    changeSession(null);
     navigate('/vacancies', { replace: true });
   };
 

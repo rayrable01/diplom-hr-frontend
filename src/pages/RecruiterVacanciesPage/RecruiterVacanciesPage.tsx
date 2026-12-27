@@ -11,7 +11,7 @@ import type { Vacancy } from '@/types/vacancies';
 
 export const RecruiterVacanciesPage = () => {
   const {
-    data = [],
+    currentData: data = [],
     isLoading,
     isError,
     refetch,

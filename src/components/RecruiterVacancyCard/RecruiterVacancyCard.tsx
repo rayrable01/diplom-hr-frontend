@@ -36,7 +36,7 @@ export const RecruiterVacancyCard = ({ item, edit }: Props) => {
           <span className={active ? ui.success : ui.muted}>
             {labels[item.status]} · {date(item.createdAt)}
           </span>
-          <button className={ui.link} onClick={edit}>
+          <button className={ui.link} disabled={saveState.isLoading} onClick={edit}>
             <Pencil size={15} />
             Редактировать
           </button>

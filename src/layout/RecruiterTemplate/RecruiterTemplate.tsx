@@ -15,7 +15,7 @@ interface Props {
 
 export const RecruiterTemplate = ({ view }: Props) => {
   const [searchParams] = useSearchParams();
-  const { data, isLoading, isError, refetch } = useGetVacanciesQuery('mine');
+  const { currentData: data, isLoading, isError, refetch } = useGetVacanciesQuery('mine');
 
   const items = data?.filter((vacancy) => vacancy.status !== 'draft') ?? [];
   const requestedId = searchParams.get('vacancy');

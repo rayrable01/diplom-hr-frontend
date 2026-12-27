@@ -14,7 +14,7 @@ interface Props {
 }
 
 export const ApplyDialog = ({ vacancy, close }: Props) => {
-  const { data, isLoading, isError, refetch } = useGetResumeQuery();
+  const { currentData: resume, isError, refetch } = useGetResumeQuery();
   const [apply, applicationState] = useApplyMutation();
 
   const handleApply = (event: FormEvent<HTMLFormElement>) => {
@@ -31,9 +31,9 @@ export const ApplyDialog = ({ vacancy, close }: Props) => {
 
   return (
     <Modal isOpen title="Отклик на вакансию" onClose={close}>
-      {isLoading || isError ? (
+      {isError || resume === undefined ? (
         <QueryState retry={isError ? refetch : undefined} />
-      ) : !data ? (
+      ) : !resume ? (
         <Link className={ui.primary} to="/my-resume">
           Создать резюме для отклика
         </Link>
@@ -55,7 +55,7 @@ export const ApplyDialog = ({ vacancy, close }: Props) => {
           </div>
 
           <div className={ui.notice}>
-            Резюме · {data.title}{' '}
+            Резюме · {resume.title}{' '}
             <Link className={ui.link} to="/my-resume">
               Изменить
             </Link>

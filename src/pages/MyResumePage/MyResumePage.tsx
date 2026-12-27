@@ -7,7 +7,7 @@ import { QueryState } from '@/ui/Workspace/QueryState';
 import ui from '@/ui/Workspace/Workspace.module.css';
 
 export const MyResumePage = () => {
-  const { data, isLoading, isError, refetch } = useGetResumeQuery();
+  const { currentData: resume, isError, refetch } = useGetResumeQuery();
 
   const [editing, setEditing] = useState(false);
 
@@ -15,21 +15,21 @@ export const MyResumePage = () => {
     <Container size="md" className={ui.page}>
       <div className={ui.row}>
         <h1>Моё резюме</h1>
-        {data && !editing ? (
+        {resume && !editing ? (
           <button className={ui.secondary} onClick={() => setEditing(true)}>
             Редактировать
           </button>
         ) : null}
       </div>
 
-      {isError || isLoading ? (
+      {isError || resume === undefined ? (
         <QueryState retry={isError ? refetch : undefined} />
       ) : (
         <div className={ui.panel}>
-          {!data || editing ? (
-            <ResumeEditor resume={data} close={() => setEditing(false)} />
+          {!resume || editing ? (
+            <ResumeEditor resume={resume} close={() => setEditing(false)} />
           ) : (
-            <ResumeViewCard resume={data} />
+            <ResumeViewCard resume={resume} />
           )}
         </div>
       )}

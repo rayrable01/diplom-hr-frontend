@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useEffectEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom';
 import clsx from 'clsx';
 import { X } from 'lucide-react';
+import { registerModal } from './modalStack';
 import styles from './Modal.module.css';
 
 export type ModalSize = 'sm' | 'md' | 'lg' | 'xl';
@@ -33,34 +34,9 @@ export const Modal = ({
   const titleId = typeof title === 'string' ? id : undefined;
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || !dialog.current) return;
 
-    const opener = document.activeElement;
-    const root = document.getElementById('root');
-    const wasInert = root?.inert;
-
-    if (root) root.inert = true;
-
-    dialog.current?.focus({ preventScroll: true });
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        handleEscape();
-      }
-    };
-
-    const originalOverflow = document.body.style.overflow;
-
-    document.addEventListener('keydown', handleKeyDown);
-    document.body.style.overflow = 'hidden';
-
-    return () => {
-      if (root) root.inert = !!wasInert;
-      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
-
-      document.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = originalOverflow;
-    };
+    return registerModal(dialog.current, () => handleEscape());
   }, [isOpen]);
 
   if (!isOpen) {

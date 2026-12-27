@@ -6,7 +6,12 @@ import { QueryState } from '@/ui/Workspace/QueryState';
 import ui from '@/ui/Workspace/Workspace.module.css';
 
 export const ApplicationsPage = () => {
-  const { data, isError, isLoading, refetch } = useGetMyApplicationsQuery(undefined, {
+  const {
+    currentData: data,
+    isError,
+    isLoading,
+    refetch,
+  } = useGetMyApplicationsQuery(undefined, {
     refetchOnMountOrArgChange: true,
     refetchOnFocus: true,
   });

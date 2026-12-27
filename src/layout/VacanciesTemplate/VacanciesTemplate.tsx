@@ -29,20 +29,20 @@ const initial = {
 const pageSize = 10;
 
 export const VacanciesTemplate = () => {
-  const { data: user } = useGetMeQuery();
+  const { isCandidate } = useGetMeQuery(undefined, {
+    selectFromResult: ({ currentData }) => ({ isCandidate: currentData?.role === 'candidate' }),
+  });
   const { data = [], isLoading, isError, refetch } = useGetVacanciesQuery();
 
-  const options = { skip: user?.role !== 'candidate' };
-
-  const favoritesQuery = useGetFavoritesQuery(undefined, options);
-  const applicationsQuery = useGetMyApplicationsQuery(undefined, options);
+  const favoritesQuery = useGetFavoritesQuery(undefined, { skip: !isCandidate });
+  const applicationsQuery = useGetMyApplicationsQuery(undefined, { skip: !isCandidate });
 
   const [filter, setFilter] = useState(initial);
   const [page, setPage] = useState(1);
   const [resetKey, resetSearch] = useState(0);
 
-  const favorites = new Set(favoritesQuery.data);
-  const applied = new Set(applicationsQuery.data?.map((item) => item.vacancyId));
+  const favorites = new Set(favoritesQuery.currentData);
+  const applied = new Set(applicationsQuery.currentData?.map((item) => item.vacancyId));
   const { matching, visible } = filterVacancies(data, filter, favorites, applied);
   const { currentPage, startIndex, endIndex } = getPagination(page, visible.length, pageSize);
 
@@ -81,7 +81,7 @@ export const VacanciesTemplate = () => {
             all={matching.length}
             saved={matching.filter((vacancy) => favorites.has(vacancy.id)).length}
             applied={matching.filter((vacancy) => applied.has(vacancy.id)).length}
-            signedIn={user?.role === 'candidate'}
+            signedIn={isCandidate}
           />
           {isLoading || favoritesQuery.isLoading || applicationsQuery.isLoading ? (
             <QueryState />
