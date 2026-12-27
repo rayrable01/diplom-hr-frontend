@@ -3,14 +3,20 @@ import type { User } from '@/types/auth';
 
 export const authApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    getMe: builder.query<User, void>({
+    logout: builder.mutation<void, void>({
+      query: () => ({ url: '/auth/logout', method: 'POST' }),
+    }),
+
+    updateMe: builder.mutation<User, Partial<User>>({
+      query: (body) => ({ url: '/auth/me', method: 'PATCH', body }),
+      invalidatesTags: ['Auth'],
+    }),
+
+    getMe: builder.query<User | null, void>({
       query: () => '/auth/me',
       providesTags: ['Auth'],
     }),
   }),
 });
 
-export const { useGetMeQuery, useLazyGetMeQuery } = authApi;
-
-export const useFetchMeQuery = useGetMeQuery;
-export const useLazyFetchMeQuery = useLazyGetMeQuery;
+export const { useGetMeQuery, useLazyGetMeQuery, useLogoutMutation, useUpdateMeMutation } = authApi;

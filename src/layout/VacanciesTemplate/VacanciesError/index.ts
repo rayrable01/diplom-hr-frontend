@@ -1,2 +1,1 @@
-export * from './VacanciesError';
-export { default } from './VacanciesError';
+export { VacanciesError } from './VacanciesError';

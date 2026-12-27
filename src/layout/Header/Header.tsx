@@ -15,12 +15,10 @@ export const Header: FC<HeaderProps> = ({ navigationRoutes, isLoading }) => {
   return (
     <header className={styles.header}>
       <Container className={styles.headerContainer}>
-        <LogoLink />
+        <LogoLink to={navigationRoutes[0]?.path} />
         <NavigationList navigationRoutes={navigationRoutes} isLoading={isLoading} />
         <AuthButton isLoading={isLoading} />
       </Container>
     </header>
   );
 };
-
-export default Header;

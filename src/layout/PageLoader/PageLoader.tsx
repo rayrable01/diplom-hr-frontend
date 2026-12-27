@@ -1,4 +1,4 @@
-import Container from '@/ui/Container/Container';
+import { Container } from '@/ui/Container/Container';
 import { SpinnerLoader } from '@/ui/SpinnerLoader/SpinnerLoader';
 
 import styles from './PageLoader.module.css';

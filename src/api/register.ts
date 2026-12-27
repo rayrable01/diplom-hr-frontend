@@ -13,7 +13,6 @@ const registerApi = baseApi.injectEndpoints({
       transformResponse: (response: unknown) => {
         return registerResponseSchema.parse(response);
       },
-      invalidatesTags: ['Auth'],
     }),
   }),
 });

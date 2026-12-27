@@ -14,6 +14,7 @@ export const AnalyticMetricCard: FC<AnalyticMetricCardProps> = ({ icon, label, v
       <div className={styles.iconBox} aria-hidden="true">
         {icon}
       </div>
+
       <div className={styles.content}>
         <span className={styles.label}>{label}</span>
         <div className={styles.valueRow}>
@@ -24,5 +25,3 @@ export const AnalyticMetricCard: FC<AnalyticMetricCardProps> = ({ icon, label, v
     </article>
   );
 };
-
-export default AnalyticMetricCard;

@@ -1,43 +1,103 @@
-import type { FC } from 'react';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { useNavigate, Link } from 'react-router-dom';
+import { LogOut } from 'lucide-react';
+import { authApi, useLogoutMutation, useGetMeQuery } from '@/api/auth';
+import type { User } from '@/types/auth';
+import { initials } from '@/utils/display';
 import { Skeleton } from '@/ui/Skeleton/Skeleton';
-import Modal from '@/ui/Modal/Modal';
+import { Modal } from '@/ui/Modal/Modal';
 import styles from './AuthButton.module.css';
-import RegisterTemplate from '@/layout/Authentication/RegisterTemplate/RegisterTemplate';
-import LoginTemplate from '@/layout/Authentication/LoginTemplate/LoginTemplate';
 
-interface AuthButtonProps {
+const LoginTemplate = lazy(() =>
+  import('@/layout/Authentication/LoginTemplate/LoginTemplate').then(({ LoginTemplate }) => ({
+    default: LoginTemplate,
+  })),
+);
+
+const RegisterTemplate = lazy(() =>
+  import('@/layout/Authentication/RegisterTemplate/RegisterTemplate').then(
+    ({ RegisterTemplate }) => ({ default: RegisterTemplate }),
+  ),
+);
+
+interface Props {
   isLoading?: boolean;
 }
 
-export const AuthButton: FC<AuthButtonProps> = ({ isLoading }) => {
-  const [isOpen, setIsModalOpen] = useState(false);
-  const [authState, setAuthState] = useState<'auth' | 'register'>('register');
+export const AuthButton = ({ isLoading }: Props) => {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { data: user } = useGetMeQuery();
+  const [logout, logoutState] = useLogoutMutation();
 
-  const titleValue = authState === 'register' ? 'Зарегистрироваться' : 'Авторизация';
+  const [dialog, setDialog] = useState<'auth' | 'register' | null>(null);
 
-  if (isLoading) {
-    return <Skeleton width="60px" height="24px" radius="4px" />;
+  const handleAuthenticated = (account: User) => {
+    dispatch(
+      authApi.util.upsertQueryEntries([{ endpointName: 'getMe', arg: undefined, value: account }]),
+    );
+    setDialog(null);
+    navigate(account.role === 'hr' ? '/recruiter/vacancies' : '/vacancies', { replace: true });
+  };
+
+  const handleLogout = async () => {
+    const result = await logout();
+
+    if ('error' in result) return;
+
+    dispatch(authApi.util.resetApiState());
+    navigate('/vacancies', { replace: true });
+  };
+
+  if (isLoading) return <Skeleton width="120px" height="32px" />;
+
+  if (user) {
+    return (
+      <div className={styles.group}>
+        {logoutState.isError ? (
+          <span role="alert">Не удалось выйти. Попробуйте ещё раз.</span>
+        ) : null}
+
+        <Link
+          className={styles.avatar}
+          to={user.role === 'hr' ? '/recruiter/personal' : '/personal'}
+          aria-label={user.fullName}
+        >
+          {initials(user.fullName)}
+        </Link>
+
+        <button
+          disabled={logoutState.isLoading}
+          className={styles.button}
+          aria-label="Выйти"
+          onClick={handleLogout}
+        >
+          <LogOut size={17} />
+        </button>
+      </div>
+    );
   }
 
   return (
     <>
-      <button type="button" className={styles.button} onClick={() => setIsModalOpen(true)}>
+      <button className={styles.login} onClick={() => setDialog('auth')}>
         Войти
       </button>
 
       <Modal
-        className={styles.modalContainer}
-        isOpen={isOpen}
-        onClose={() => setIsModalOpen(false)}
-        title={titleValue}
+        isOpen={dialog !== null}
+        onClose={() => setDialog(null)}
+        title={dialog === 'auth' ? 'Вход' : 'Регистрация'}
         size="sm"
       >
-        {authState === 'register' ? (
-          <RegisterTemplate onSwitchToLogin={setAuthState} onModalOpen={setIsModalOpen} />
-        ) : (
-          <LoginTemplate onSwitchToRegister={setAuthState} onModalOpen={setIsModalOpen} />
-        )}
+        <Suspense fallback={<span>Загрузка…</span>}>
+          {dialog === 'auth' ? (
+            <LoginTemplate onSwitchToRegister={setDialog} onAuthenticated={handleAuthenticated} />
+          ) : (
+            <RegisterTemplate onSwitchToLogin={setDialog} onAuthenticated={handleAuthenticated} />
+          )}
+        </Suspense>
       </Modal>
     </>
   );

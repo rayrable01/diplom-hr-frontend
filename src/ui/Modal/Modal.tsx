@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useEffectEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import clsx from 'clsx';
 import { X } from 'lucide-react';
@@ -27,35 +27,52 @@ export const Modal = ({
   className,
   ariaLabel,
 }: ModalProps) => {
+  const id = useId();
+  const dialog = useRef<HTMLDivElement>(null);
+  const handleEscape = useEffectEvent(onClose);
+  const titleId = typeof title === 'string' ? id : undefined;
+
   useEffect(() => {
     if (!isOpen) return;
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
+    const opener = document.activeElement;
+    const root = document.getElementById('root');
+    const wasInert = root?.inert;
+
+    if (root) root.inert = true;
+
+    dialog.current?.focus({ preventScroll: true });
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        handleEscape();
       }
     };
 
     const originalOverflow = document.body.style.overflow;
+
     document.addEventListener('keydown', handleKeyDown);
     document.body.style.overflow = 'hidden';
 
     return () => {
+      if (root) root.inert = !!wasInert;
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
+
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = originalOverflow;
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen) {
     return null;
   }
 
-  const titleId = typeof title === 'string' ? 'modal-title' : undefined;
-
   return createPortal(
     <div
       className={styles.overlay}
       onClick={onClose}
+      ref={dialog}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -63,7 +80,7 @@ export const Modal = ({
     >
       <div
         className={clsx(styles.content, styles[size], className)}
-        onClick={(e) => e.stopPropagation()}
+        onClick={(event) => event.stopPropagation()}
       >
         {(title || !hideCloseButton) && (
           <div className={styles.header}>
@@ -90,5 +107,3 @@ export const Modal = ({
     document.body,
   );
 };
-
-export default Modal;

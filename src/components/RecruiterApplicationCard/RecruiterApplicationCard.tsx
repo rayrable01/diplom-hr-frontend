@@ -1,93 +1,75 @@
-import type { FC } from 'react';
-import { Sparkles, Check, X } from 'lucide-react';
+import { stages, type Application } from '@/types/applications';
+import type { Results } from '@/types/scoring';
+import { date, initials, number } from '@/utils/display';
+import { Chips } from '@/ui/Workspace/Chips';
+import ui from '@/ui/Workspace/Workspace.module.css';
 import styles from './RecruiterApplicationCard.module.css';
 
-export interface RecruiterApplicationCardProps {
-  candidateName?: string;
-  candidateEmail?: string;
-  vacancyTitle?: string;
-  score?: number;
-  matchedSkills?: string[];
-  missingSkills?: string[];
-  coverLetter?: string;
-  statusLabel?: string;
-  createdAt?: string;
-  avatarBg?: string;
+interface Props {
+  item: Application;
+  results?: Results;
+  open: () => void;
+  evaluate?: () => void;
+  unavailable: boolean;
 }
 
-export const RecruiterApplicationCard: FC<RecruiterApplicationCardProps> = ({
-  candidateName = 'Иван Иванов',
-  candidateEmail = 'candidate@example.com',
-  vacancyTitle = 'Senior Frontend Developer',
-  score = 92,
-  matchedSkills = ['React', 'TypeScript', 'Redux', 'Next.js'],
-  missingSkills = ['Docker'],
-  coverLetter = 'Имею богатый практический опыт разработки интерфейсов. Рассматриваю долгосрочное сотрудничество в продуктовой разработке.',
-  statusLabel = 'Новый отклик',
-  createdAt = '11 ноября 2026',
-  avatarBg = '#2563eb',
-}) => {
-  const initials = candidateName
-    .split(' ')
-    .map((n) => n[0])
-    .join('')
-    .slice(0, 2);
+export const RecruiterApplicationCard = ({ item, results, open, evaluate, unavailable }: Props) => {
+  const { batch, individual } = results ?? {};
+  const result = batch ?? individual;
+  const resume = item.resumeSnapshot;
 
   return (
-    <article className={styles.card}>
-      <div className={styles.leftSection}>
-        <div className={styles.avatar} style={{ backgroundColor: avatarBg }} aria-hidden="true">
-          {initials}
-        </div>
-
-        <div className={styles.info}>
-          <div className={styles.nameRow}>
-            <h3 className={styles.candidateName}>{candidateName}</h3>
-            <span className={styles.vacancyBadge}>{vacancyTitle}</span>
-          </div>
-
-          <div className={styles.email}>
-            {candidateEmail} • Откликнулся: {createdAt}
-          </div>
-
-          {/* AI-скоринг */}
-          <div className={styles.scoringBox}>
-            <div className={styles.scoreRow}>
-              <Sparkles size={15} />
-              <span>AI-скоринг: {score}% соответствие вакансии</span>
-            </div>
-            <div className={styles.skillsBreakdown}>
-              <span className={styles.matchedSkills}>
-                <Check size={12} style={{ display: 'inline', marginRight: 4 }} />
-                Совпали: {matchedSkills.join(', ')}
-              </span>
-              {missingSkills.length > 0 && (
-                <span className={styles.missingSkills}>
-                  <X size={12} style={{ display: 'inline', marginRight: 4 }} />
-                  Не хватает: {missingSkills.join(', ')}
+    <article className={ui.panel}>
+      <div className={styles.card}>
+        <div className={ui.list}>
+          <div className={ui.row}>
+            <div className={styles.meta}>
+              <div className={ui.avatar}>{initials(item.candidateName)}</div>
+              <div className={styles.details}>
+                <button className={styles.name} onClick={open}>
+                  {item.candidateName}
+                </button>
+                <span className={ui.sub}>
+                  № {item.id} · {date(item.createdAt)} · Стаж{' '}
+                  {Math.round(resume.experienceYears * 12)} мес.
                 </span>
-              )}
+              </div>
             </div>
+            <span className={ui.chip}>{stages[item.status]}</span>
           </div>
-
-          {coverLetter && <p className={styles.coverLetter}>{coverLetter}</p>}
+          <Chips items={resume.skills.slice(0, 6)} />
+          <div className={ui.actions}>
+            <button className={ui.secondary} onClick={open}>
+              Открыть отклик
+            </button>
+            {evaluate ? (
+              <button className={ui.link} onClick={evaluate}>
+                Оценить кандидата
+              </button>
+            ) : null}
+          </div>
         </div>
-      </div>
 
-      <div className={styles.rightSection}>
-        <span className={styles.statusPill}>{statusLabel}</span>
-
-        <div className={styles.actions}>
-          <button type="button" className={styles.acceptButton}>
-            Пригласить на интервью
-          </button>
-          <button type="button" className={styles.rejectButton}>
-            Отклонить
-          </button>
+        <div className={styles.result}>
+          {result ? (
+            <>
+              <b className={styles.score}>{number(result.score)} / 100</b>
+              {batch?.rank ? <span>{batch.rank}-е место</span> : null}
+              {batch?.previousRank && batch.rank ? (
+                <span className={ui.sub}>Было {batch.previousRank}-е</span>
+              ) : null}
+              {individual ? (
+                <span className={ui.sub}>Индивидуально {number(individual.score)}</span>
+              ) : null}
+              <button className={ui.link} onClick={open}>
+                Разбор оценки
+              </button>
+            </>
+          ) : (
+            <span className={ui.muted}>{unavailable ? 'Оценка недоступна' : 'Без оценки'}</span>
+          )}
         </div>
       </div>
     </article>
   );
 };
-
-export default RecruiterApplicationCard;

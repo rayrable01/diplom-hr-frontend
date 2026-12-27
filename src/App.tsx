@@ -9,8 +9,11 @@ import { useCheckHealthQuery } from './api/serviceApi/health';
 import { useGetConfigQuery } from './api/serviceApi/config';
 import { ConfidentialModal } from './layout/ConfidentialModal/ConfidentialModal';
 
-function App() {
-  const { data: user, isLoading } = useGetMeQuery();
+export const App = () => {
+  const { data: user, isLoading } = useGetMeQuery(undefined, {
+    refetchOnFocus: true,
+    refetchOnReconnect: true,
+  });
   const { isError } = useCheckHealthQuery(undefined, { pollingInterval: 5000 });
   const { isLoading: isConfigLoading } = useGetConfigQuery();
 
@@ -20,6 +23,7 @@ function App() {
     if (!user) {
       return Boolean(route.isPublic);
     }
+
     return route.role === user.role;
   });
 
@@ -27,7 +31,7 @@ function App() {
     <>
       <Header navigationRoutes={navigationRoutes} isLoading={globalLoading} />
       <main>
-        <AppRoutes />
+        <AppRoutes key={user?.id ?? 'guest'} />
         <NetworkStatus errorMessage="Ошибка подключения. Проверьте статус сети!" errorIcon={Wifi} />
         {isError && (
           <NetworkStatus
@@ -40,6 +44,4 @@ function App() {
       </main>
     </>
   );
-}
-
-export default App;
+};

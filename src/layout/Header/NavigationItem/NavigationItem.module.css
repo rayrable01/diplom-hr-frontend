@@ -1,4 +1,25 @@
-.routeItem {
-  color: var(--headerText);
-  font-weight: bold;
+.routeItem a {
+  display: block;
+  color: var(--text);
+  font-size: 15px;
+  white-space: nowrap;
+  font-weight: 500;
+  line-height: 74px;
+  border-bottom: 3px solid transparent;
+}
+
+.routeItem a:hover,
+.routeItem a[aria-current] {
+  color: var(--primary);
+}
+
+.routeItem a[aria-current] {
+  border-color: var(--primary);
+}
+
+@media (width <= 920px) {
+  .routeItem a {
+    line-height: 48px;
+    font-size: 14px;
+  }
 }

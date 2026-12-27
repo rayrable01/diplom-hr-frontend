@@ -1,2 +1,1 @@
-export * from './VacanciesEmptyState';
-export { default } from './VacanciesEmptyState';
+export { VacanciesEmptyState } from './VacanciesEmptyState';

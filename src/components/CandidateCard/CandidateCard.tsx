@@ -1,85 +1,91 @@
-import type { FC } from 'react';
-import { Sparkles } from 'lucide-react';
-import styles from './CandidateCard.module.css';
+import { useState } from 'react';
+import { useDecideMutation } from '@/api/applications';
+import { stages, type Stage, type Application } from '@/types/applications';
+import type { Results } from '@/types/scoring';
+import { date } from '@/utils/display';
+import { ApplicationMaterials } from '@/components/ApplicationMaterials/ApplicationMaterials';
+import { Modal } from '@/ui/Modal/Modal';
+import ui from '@/ui/Workspace/Workspace.module.css';
+import { ScoreTable } from './ScoreTable';
 
-export interface CandidateCardProps {
-  fullName?: string;
-  targetTitle?: string;
-  experienceYears?: number;
-  expectedSalary?: number;
-  education?: string;
-  skills?: string[];
-  matchScore?: number;
-  avatarBg?: string;
-}
-
-export const CandidateCard: FC<CandidateCardProps> = ({
-  fullName = 'Алексей Смирнов',
-  targetTitle = 'Senior Frontend Developer',
-  experienceYears = 5,
-  expectedSalary = 260000,
-  education = 'МГТУ им. Н.Э. Баумана',
-  skills = ['React', 'TypeScript', 'Redux Toolkit', 'Next.js', 'RTK Query'],
-  matchScore = 94,
-  avatarBg = '#2563eb',
-}) => {
-  const initials = fullName
-    .split(' ')
-    .map((n) => n[0])
-    .join('')
-    .slice(0, 2);
-
-  return (
-    <article className={styles.card}>
-      <div className={styles.leftSection}>
-        <div className={styles.avatar} style={{ backgroundColor: avatarBg }} aria-hidden="true">
-          {initials}
-        </div>
-
-        <div className={styles.info}>
-          <div className={styles.headerRow}>
-            <span className={styles.name}>{fullName}</span>
-          </div>
-
-          <h3 className={styles.targetTitle}>{targetTitle}</h3>
-
-          <div className={styles.metaRow}>
-            <span>Опыт: {experienceYears} лет</span>
-            <span>•</span>
-            <span className={styles.education}>{education}</span>
-          </div>
-
-          <div className={styles.skillsRow}>
-            {skills.map((skill) => (
-              <span key={skill} className={styles.skillBadge}>
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className={styles.rightSection}>
-        <span className={styles.salary}>от {expectedSalary.toLocaleString('ru-RU')} ₽</span>
-
-        {matchScore && (
-          <span className={styles.matchScoreBadge}>
-            <Sparkles size={13} />
-            <span>{matchScore}% совпадение</span>
-          </span>
-        )}
-
-        <div className={styles.actions}>
-          <button type="button" className={styles.profileButton}>
-            Резюме
-          </button>
-          <button type="button" className={styles.inviteButton}>
-            Пригласить
-          </button>
-        </div>
-      </div>
-    </article>
-  );
+const decisions: Record<Stage, string> = {
+  ...stages,
+  interview: 'Пригласить на интервью',
+  deferred: 'Отложить',
+  rejected: 'Отказать',
 };
 
-export default CandidateCard;
+interface Props {
+  isOpen: boolean;
+  item: Application;
+  results?: Results;
+  close: () => void;
+  evaluate?: () => void;
+  unavailable: boolean;
+}
+
+export const CandidateCard = ({ isOpen, item, results, close, evaluate, unavailable }: Props) => {
+  const [saveDecision, decisionState] = useDecideMutation();
+
+  const [status, setStatus] = useState<Stage>(item.status);
+
+  const handleSaveDecision = async () => {
+    if ('data' in (await saveDecision({ id: item.id, vacancyId: item.vacancyId, status }))) close();
+  };
+
+  return (
+    <Modal isOpen={isOpen} title={item.candidateName} onClose={close} size="lg">
+      <div className={ui.stack}>
+        <div className={ui.row}>
+          <span className={ui.muted}>
+            Отклик № {item.id} · {date(item.createdAt)}
+          </span>
+          <span className={ui.badge}>{stages[item.status]}</span>
+        </div>
+
+        <div className={ui.row}>
+          <span>{item.candidateEmail}</span>
+          {evaluate ? (
+            <button className={ui.primary} onClick={evaluate}>
+              Оценить кандидата
+            </button>
+          ) : null}
+        </div>
+
+        {results?.batch ? <ScoreTable title="Оценка в рейтинге" value={results.batch} /> : null}
+        {results?.individual ? (
+          <ScoreTable title="Индивидуальная оценка" value={results.individual} />
+        ) : null}
+        {!results?.batch && !results?.individual ? (
+          <span className={ui.muted}>{unavailable ? 'Оценка недоступна' : 'Без оценки'}</span>
+        ) : null}
+        <ApplicationMaterials item={item} />
+        <div className={ui.notice}>
+          <div className={ui.list}>
+            <strong>Решение рекрутера</strong>
+            <select
+              aria-label="Решение рекрутера"
+              className={ui.input}
+              value={status}
+              onChange={(event) => setStatus(event.target.value as Stage)}
+            >
+              {Object.entries(decisions).map(([key, title]) => (
+                <option key={key} value={key}>
+                  {title}
+                </option>
+              ))}
+            </select>
+            <button
+              className={ui.primary}
+              disabled={decisionState.isLoading || status === item.status}
+              onClick={handleSaveDecision}
+            >
+              Сохранить решение
+            </button>
+            {decisionState.isError ? <span role="alert">Не удалось сохранить решение</span> : null}
+          </div>
+        </div>
+      </div>
+    </Modal>
+  );
+};

@@ -1,88 +1,115 @@
-import type { FC } from 'react';
-import { Users, UserCheck, Edit3, Archive } from 'lucide-react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Pencil, Archive, ChartColumn } from 'lucide-react';
+import { useSaveVacancyMutation } from '@/api/vacancies';
+import type { Vacancy } from '@/types/vacancies';
+import { date, salary, number } from '@/utils/display';
+import ui from '@/ui/Workspace/Workspace.module.css';
 import styles from './RecruiterVacancyCard.module.css';
+import { Chips } from '@/ui/Workspace/Chips';
 
-export interface RecruiterVacancyCardProps {
-  title?: string;
-  status?: 'active' | 'draft' | 'closed';
-  requiredExperienceInYears?: number;
-  salaryMin?: number;
-  salaryMax?: number;
-  requiredSkills?: string[];
-  applicationsCount?: number;
-  interviewCount?: number;
-  createdAt?: string;
+const labels = { active: 'Активна', draft: 'Черновик', archived: 'В архиве' };
+
+interface Props {
+  item: Vacancy;
+  edit: () => void;
 }
 
-export const RecruiterVacancyCard: FC<RecruiterVacancyCardProps> = ({
-  title = 'Senior Frontend Developer',
-  status = 'active',
-  requiredExperienceInYears = 3,
-  salaryMin = 220000,
-  salaryMax = 280000,
-  requiredSkills = ['React', 'TypeScript', 'Redux', 'Next.js'],
-  applicationsCount = 24,
-  interviewCount = 5,
-  createdAt = '5 ноября 2026',
-}) => {
-  const statusLabel =
-    status === 'active' ? 'Активна' : status === 'draft' ? 'Черновик' : 'В архиве';
+export const RecruiterVacancyCard = ({ item, edit }: Props) => {
+  const [saveVacancy, saveState] = useSaveVacancyMutation();
+
+  const [confirmArchive, setConfirmArchive] = useState(false);
+
+  const vacancyQuery = `?vacancy=${item.id}`;
+  const active = item.status === 'active';
+
+  const handleArchive = async () => {
+    const result = await saveVacancy({ id: item.id, changes: { status: 'archived' } });
+
+    if ('data' in result) setConfirmArchive(false);
+  };
 
   return (
-    <article className={styles.card}>
-      <div className={styles.mainInfo}>
-        <div className={styles.titleRow}>
-          <h3 className={styles.title}>{title}</h3>
-          <span className={status === 'active' ? styles.statusActive : styles.statusDraft}>
-            {statusLabel}
+    <article className={ui.panel}>
+      <div className={ui.stack}>
+        <div className={ui.row}>
+          <span className={active ? ui.success : ui.muted}>
+            {labels[item.status]} · {date(item.createdAt)}
           </span>
+          <button className={ui.link} onClick={edit}>
+            <Pencil size={15} />
+            Редактировать
+          </button>
         </div>
 
-        <div className={styles.metaRow}>
-          <span className={styles.salary}>
-            {salaryMin.toLocaleString('ru-RU')} — {salaryMax.toLocaleString('ru-RU')} ₽
-          </span>
-          <span>•</span>
-          <span>Опыт: от {requiredExperienceInYears} лет</span>
-          <span>•</span>
-          <span>Опубликована: {createdAt}</span>
-        </div>
-
-        <div className={styles.skillsRow}>
-          {requiredSkills.map((skill) => (
-            <span key={skill} className={styles.skillTag}>
-              {skill}
+        <div className={ui.row}>
+          <div>
+            <h2>{item.title}</h2>
+            <span className={ui.sub}>
+              {item.city} · {item.format} · {salary(item.salaryMin, item.salaryMax)}
             </span>
-          ))}
+          </div>
+
+          {item.status !== 'draft' ? (
+            <Link className={styles.count} to={`/recruiter/applications${vacancyQuery}`}>
+              Отклики <b>{number(item.applicationsCount ?? 0)}</b>
+            </Link>
+          ) : null}
+        </div>
+        <Chips items={item.requiredSkills} />
+        <div className={ui.row}>
+          <div className={ui.actions}>
+            {item.status !== 'draft' ? (
+              <>
+                <Link className={ui.primary} to={`/recruiter/applications${vacancyQuery}`}>
+                  К откликам
+                </Link>
+                {item.applicationsCount ? (
+                  <Link
+                    className={ui.secondary}
+                    to={`/recruiter/applications${vacancyQuery}&evaluate=all`}
+                  >
+                    Оценить все отклики
+                  </Link>
+                ) : null}
+                <Link className={ui.secondary} to={`/recruiter/candidates${vacancyQuery}`}>
+                  Рейтинг
+                </Link>
+                <Link className={ui.link} to={`/recruiter/analytic${vacancyQuery}`}>
+                  <ChartColumn size={17} />
+                  Аналитика
+                </Link>
+              </>
+            ) : null}
+          </div>
+
+          {confirmArchive ? (
+            <div className={ui.actions}>
+              <span>Снять с публикации?</span>
+              <button className={ui.danger} disabled={saveState.isLoading} onClick={handleArchive}>
+                В архив
+              </button>
+              <button className={ui.link} onClick={() => setConfirmArchive(false)}>
+                Отмена
+              </button>
+            </div>
+          ) : active ? (
+            <button className={ui.secondary} onClick={() => setConfirmArchive(true)}>
+              <Archive size={16} />В архив
+            </button>
+          ) : (
+            <button
+              className={ui.primary}
+              disabled={saveState.isLoading}
+              onClick={() => saveVacancy({ id: item.id, changes: { status: 'active' } })}
+            >
+              Опубликовать
+            </button>
+          )}
         </div>
 
-        <div className={styles.statsRow}>
-          <span className={styles.statBadge}>
-            <Users size={16} />
-            <span>{applicationsCount} откликов</span>
-          </span>
-          <span className={styles.statBadge}>
-            <UserCheck size={16} />
-            <span>{interviewCount} на этапе интервью</span>
-          </span>
-        </div>
-      </div>
-
-      <div className={styles.actionsColumn}>
-        <button type="button" className={styles.manageButton}>
-          Отклики ({applicationsCount})
-        </button>
-        <div className={styles.secondaryActions}>
-          <button type="button" className={styles.iconBtn} aria-label="Редактировать">
-            <Edit3 size={15} />
-          </button>
-          <button type="button" className={styles.iconBtn} aria-label="Архивировать">
-            <Archive size={15} />
-          </button>
-        </div>
+        {saveState.isError ? <div role="alert">Не удалось обновить вакансию</div> : null}
       </div>
     </article>
   );
 };
-
-export default RecruiterVacancyCard;

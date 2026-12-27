@@ -1,112 +1,76 @@
-import { Search, ChevronDown, MapPin, RotateCcw } from 'lucide-react';
+import { FilterPanel } from '@/ui/Workspace/FilterPanel';
+import type { VacancyFilters } from '@/types/vacancies';
+import ui from '@/ui/Workspace/Workspace.module.css';
 import styles from './FiltersTemplate.module.css';
+import { Choice } from './Choice';
 
-export const FiltersTemplate = () => {
+interface Props {
+  filter: VacancyFilters;
+  change: (patch: Partial<VacancyFilters>) => void;
+  reset: () => void;
+  cities: string[];
+}
+
+export const FiltersTemplate = ({ filter, change, reset, cities }: Props) => {
   return (
-    <aside className={styles.filtersContainer} aria-label="Фильтры вакансий">
-      {/* Шапка фильтров */}
-      <div className={styles.header}>
-        <h2 className={styles.title}>Фильтры</h2>
-        <button type="button" className={styles.resetButton}>
-          <span>Сбросить всё</span>
-          <RotateCcw className={styles.resetIcon} />
-        </button>
-      </div>
-
-      {/* Ключевые слова */}
-      <div className={styles.filterGroup}>
-        <label className={styles.filterLabel} htmlFor="keywords">
-          Ключевые слова
+    <FilterPanel
+      reset={reset}
+      active={[filter.city, filter.salary, filter.format, filter.experience].filter(Boolean).length}
+    >
+      <div className={styles.filters}>
+        <label className={ui.field}>
+          Регион
+          <select
+            className={ui.input}
+            value={filter.city}
+            onChange={(event) => change({ city: event.target.value })}
+          >
+            <option value="">Все города</option>
+            {cities.map((city) => (
+              <option key={city}>{city}</option>
+            ))}
+          </select>
         </label>
-        <div className={styles.inputWrapper}>
+
+        <label className={ui.field}>
+          Доход от, ₽
           <input
-            id="keywords"
-            type="text"
-            className={`${styles.input} ${styles.inputWithIconRight}`}
-            placeholder="Например, React, TypeScript..."
+            className={ui.input}
+            type="number"
+            min="0"
+            placeholder="Не важно"
+            value={filter.salary}
+            onChange={(event) => change({ salary: event.target.value })}
           />
-          <Search size={16} className={styles.iconRight} />
-        </div>
-      </div>
+        </label>
 
-      {/* Категория */}
-      <div className={styles.filterGroup}>
-        <span className={styles.filterLabel}>Категория</span>
-        <button type="button" className={styles.selectButton}>
-          <span>Все категории</span>
-          <ChevronDown size={16} className={styles.iconRight} />
-        </button>
-      </div>
+        <label className={ui.field}>
+          Опыт работы
+          <select
+            className={ui.input}
+            value={filter.experience}
+            onChange={(event) => change({ experience: event.target.value })}
+          >
+            <option value="">Любой</option>
+            <option value="0">Без опыта</option>
+            <option value="1">До 1 года</option>
+            <option value="3">До 3 лет</option>
+            <option value="5">До 5 лет</option>
+          </select>
+        </label>
 
-      {/* Локация */}
-      <div className={styles.filterGroup}>
-        <span className={styles.filterLabel}>Локация</span>
-        <button type="button" className={styles.selectButton}>
-          <div className={styles.selectButtonContent}>
-            <MapPin size={16} />
-            <span>Все города</span>
-          </div>
-          <ChevronDown size={16} />
-        </button>
+        <fieldset className={styles.radio}>
+          <legend>Формат работы</legend>
+          {['', 'Удалённо', 'Гибрид', 'Офис'].map((value) => (
+            <Choice
+              key={value}
+              value={value}
+              current={filter.format}
+              select={() => change({ format: value })}
+            />
+          ))}
+        </fieldset>
       </div>
-
-      {/* Формат работы */}
-      <div className={styles.filterGroup}>
-        <span className={styles.filterLabel}>Формат работы</span>
-        <div className={styles.checkboxList}>
-          <label className={styles.checkboxLabel}>
-            <input type="checkbox" className={styles.checkbox} defaultChecked />
-            <span>Удалённо</span>
-          </label>
-          <label className={styles.checkboxLabel}>
-            <input type="checkbox" className={styles.checkbox} />
-            <span>Офис</span>
-          </label>
-          <label className={styles.checkboxLabel}>
-            <input type="checkbox" className={styles.checkbox} />
-            <span>Гибридный</span>
-          </label>
-        </div>
-      </div>
-
-      {/* Опыт работы */}
-      <div className={styles.filterGroup}>
-        <span className={styles.filterLabel}>Опыт работы</span>
-        <button type="button" className={styles.selectButton}>
-          <span>Любой опыт</span>
-          <ChevronDown size={16} />
-        </button>
-      </div>
-
-      {/* Зарплата */}
-      <div className={styles.filterGroup}>
-        <span className={styles.filterLabel}>Зарплата</span>
-        <div className={styles.salaryRow}>
-          <div className={styles.salaryInputWrapper}>
-            <input type="text" className={styles.input} placeholder="от" />
-          </div>
-          <div className={styles.salaryInputWrapper}>
-            <input type="text" className={styles.input} placeholder="до" />
-          </div>
-          <span className={styles.currencyBadge}>₽</span>
-        </div>
-      </div>
-
-      {/* Технологии */}
-      <div className={styles.filterGroup}>
-        <span className={styles.filterLabel}>Технологии</span>
-        <button type="button" className={styles.selectButton}>
-          <span className={styles.selectPlaceholder}>Выберите технологии</span>
-          <ChevronDown size={16} />
-        </button>
-      </div>
-
-      {/* Кнопка применения */}
-      <button type="button" className={styles.applyButton}>
-        Применить фильтры
-      </button>
-    </aside>
+    </FilterPanel>
   );
 };
-
-export default FiltersTemplate;

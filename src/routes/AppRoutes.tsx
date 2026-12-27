@@ -1,5 +1,4 @@
-import type { FC } from 'react';
-import { Suspense } from 'react';
+import { Suspense, type FC } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { routes } from './routes';
 import { ProtectedRoute } from './ProtectedRoute';
@@ -26,5 +25,3 @@ export const AppRoutes: FC = () => {
     </Routes>
   );
 };
-
-export default AppRoutes;

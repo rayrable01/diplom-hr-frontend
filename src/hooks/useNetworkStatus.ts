@@ -1,18 +1,19 @@
 import { useSyncExternalStore } from 'react';
 
-function subscribe(callback: () => void) {
+const subscribe = (callback: () => void) => {
   window.addEventListener('online', callback);
   window.addEventListener('offline', callback);
+
   return () => {
     window.removeEventListener('online', callback);
     window.removeEventListener('offline', callback);
   };
-}
+};
 
-export function useNetworkStatus() {
+export const useNetworkStatus = () => {
   return useSyncExternalStore(
     subscribe,
     () => navigator.onLine,
     () => true,
   );
-}
+};

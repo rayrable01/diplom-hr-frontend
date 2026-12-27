@@ -1,124 +1,89 @@
-import type { FC } from 'react';
-import styles from './UserProfileCard.module.css';
+import type { FormEvent } from 'react';
+import { useGetMeQuery, useUpdateMeMutation } from '@/api/auth';
+import { date, initials, formText } from '@/utils/display';
+import styles from '@/ui/Workspace/Workspace.module.css';
 
-export interface UserProfileCardProps {
-  fullName?: string;
-  email?: string;
-  role?: 'candidate' | 'hr';
-  createdAt?: string;
-}
+export const UserProfileCard = () => {
+  const { data: user } = useGetMeQuery();
+  const [saveProfile, profileState] = useUpdateMeMutation();
 
-export const UserProfileCard: FC<UserProfileCardProps> = ({
-  fullName = 'Иван Иванов',
-  email = 'candidate@example.com',
-  role = 'candidate',
-  createdAt = '1 марта 2026',
-}) => {
-  const roleLabel = role === 'candidate' ? 'Кандидат' : 'Рекрутер';
-  const initials = fullName
-    .split(' ')
-    .map((n) => n[0])
-    .join('')
-    .slice(0, 2);
+  const handleSaveProfile = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const data = new FormData(event.currentTarget);
+
+    void saveProfile({
+      fullName: formText(data, 'fullName'),
+      email: formText(data, 'email'),
+      phone: formText(data, 'phone'),
+      city: formText(data, 'city'),
+      notifications: data.has('notifications'),
+    });
+  };
+
+  if (!user) return null;
 
   return (
-    <article className={styles.card}>
-      {/* Шапка профиля */}
-      <div className={styles.profileHeader}>
-        <div className={styles.avatar} aria-hidden="true">
-          {initials}
-        </div>
-        <div className={styles.userMainInfo}>
-          <div className={styles.nameRow}>
-            <h2 className={styles.name}>{fullName}</h2>
-            <span className={styles.roleBadge}>{roleLabel}</span>
+    <article className={styles.panel}>
+      <form
+        className={styles.form}
+        onChange={() => profileState.reset()}
+        onSubmit={handleSaveProfile}
+      >
+        <div className={styles.actions}>
+          <span className={styles.avatar}>{initials(user.fullName)}</span>
+          <div>
+            <h2>{user.fullName}</h2>
+            <span className={styles.sub}>
+              {user.role === 'hr' ? 'Рекрутер' : 'Соискатель'} · На платформе с{' '}
+              {date(user.createdAt)}
+            </span>
           </div>
-          <p className={styles.emailText}>
-            {email} • На платформе с {createdAt}
-          </p>
         </div>
-      </div>
 
-      {/* Личные данные */}
-      <section className={styles.section}>
-        <h3 className={styles.sectionTitle}>Персональные данные</h3>
-        <div className={styles.formGrid}>
-          <div className={styles.fieldGroup}>
-            <label className={styles.label} htmlFor="name-input">
-              ФИО
-            </label>
-            <input id="name-input" type="text" className={styles.input} defaultValue={fullName} />
-          </div>
-          <div className={styles.fieldGroup}>
-            <label className={styles.label} htmlFor="email-input">
-              Email
-            </label>
-            <input id="email-input" type="email" className={styles.input} defaultValue={email} />
-          </div>
-          <div className={styles.fieldGroup}>
-            <label className={styles.label} htmlFor="phone-input">
-              Номер телефона
-            </label>
-            <input
-              id="phone-input"
-              type="tel"
-              className={styles.input}
-              placeholder="+7 (999) 000-00-00"
-            />
-          </div>
-          <div className={styles.fieldGroup}>
-            <label className={styles.label} htmlFor="city-input">
-              Город проживания
-            </label>
-            <input id="city-input" type="text" className={styles.input} defaultValue="Москва" />
-          </div>
-        </div>
-      </section>
-
-      {/* Безопасность */}
-      <section className={styles.section}>
-        <h3 className={styles.sectionTitle}>Безопасность</h3>
-        <div className={styles.formGrid}>
-          <div className={styles.fieldGroup}>
-            <label className={styles.label} htmlFor="cur-pass">
-              Текущий пароль
-            </label>
-            <input id="cur-pass" type="password" className={styles.input} placeholder="••••••••" />
-          </div>
-          <div className={styles.fieldGroup}>
-            <label className={styles.label} htmlFor="new-pass">
-              Новый пароль
-            </label>
-            <input
-              id="new-pass"
-              type="password"
-              className={styles.input}
-              placeholder="Минимум 6 символов"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Уведомления */}
-      <section className={styles.section}>
-        <h3 className={styles.sectionTitle}>Уведомления</h3>
-        <div className={styles.checkboxList}>
-          <label className={styles.checkboxItem}>
-            <input type="checkbox" className={styles.checkbox} defaultChecked />
-            <span>Получать уведомления о новых подходящих вакансиях</span>
+        <div className={styles.grid}>
+          <label className={styles.field}>
+            Имя и фамилия
+            <input name="fullName" defaultValue={user.fullName} required pattern=".*\S.*" />
           </label>
-          <label className={styles.checkboxItem}>
-            <input type="checkbox" className={styles.checkbox} defaultChecked />
-            <span>Уведомлять об изменении статуса отклика на вакансию</span>
+
+          <label className={styles.field}>
+            Электронная почта
+            <input type="email" name="email" defaultValue={user.email} required />
+          </label>
+
+          <label className={styles.field}>
+            Телефон
+            <input type="tel" name="phone" defaultValue={user.phone} />
+          </label>
+
+          <label className={styles.field}>
+            Город
+            <input name="city" defaultValue={user.city} />
           </label>
         </div>
-      </section>
 
-      <button type="button" className={styles.saveButton}>
-        Сохранить изменения
-      </button>
+        <label>
+          <input type="checkbox" name="notifications" defaultChecked={user.notifications ?? true} />{' '}
+          Уведомлять об изменениях в откликах
+        </label>
+
+        <div className={styles.actions}>
+          <button disabled={profileState.isLoading} className={styles.primary}>
+            Сохранить изменения
+          </button>
+          {profileState.isSuccess ? (
+            <span className={styles.success} role="status">
+              Изменения сохранены
+            </span>
+          ) : null}
+          {profileState.isError ? (
+            <span className={styles.error} role="alert">
+              Проверьте имя и почту. Возможно, этот адрес уже занят.
+            </span>
+          ) : null}
+        </div>
+      </form>
     </article>
   );
 };
-
-export default UserProfileCard;

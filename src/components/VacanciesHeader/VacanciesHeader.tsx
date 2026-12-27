@@ -1,14 +1,33 @@
+import type { FormEvent } from 'react';
+import { Search } from 'lucide-react';
+import ui from '@/ui/Workspace/Workspace.module.css';
 import styles from './VacanciesHeader.module.css';
 
-export const VacanciesHeader = () => {
+interface Props {
+  search: string;
+  change: (text: string) => void;
+}
+
+export const VacanciesHeader = ({ search, change }: Props) => {
+  const handleSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    change(String(new FormData(event.currentTarget).get('search')).trim());
+  };
+
   return (
-    <div className={styles.headerContainer}>
-      <div className={styles.titleSection}>
-        <h1 className={styles.mainTitle}>Вакансии</h1>
-        <p className={styles.subtitle}>Найдите работу мечты среди актуальных вакансий</p>
-      </div>
-    </div>
+    <form className={styles.search} role="search" onSubmit={handleSearch}>
+      <label className={styles.box}>
+        <Search size={22} />
+        <input
+          aria-label="Поиск вакансий"
+          name="search"
+          type="search"
+          placeholder="Должность, навык или компания"
+          defaultValue={search}
+        />
+      </label>
+
+      <button className={ui.primary}>Найти</button>
+    </form>
   );
 };
-
-export default VacanciesHeader;

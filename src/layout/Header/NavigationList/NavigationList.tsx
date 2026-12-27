@@ -10,7 +10,6 @@ interface NavigationListProps {
 }
 
 export const NavigationList: FC<NavigationListProps> = ({ navigationRoutes, isLoading }) => {
-  // техдолг, сделать Map и сколько рутов столько и циклов будет
   if (isLoading) {
     return (
       <ul className={styles.list}>

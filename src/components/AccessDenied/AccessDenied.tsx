@@ -32,5 +32,3 @@ export const AccessDenied: FC<AccessDeniedProps> = ({
     </Container>
   );
 };
-
-export default AccessDenied;

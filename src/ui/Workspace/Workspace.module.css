@@ -1,0 +1,289 @@
+.page,
+.stack,
+.form,
+.field,
+.list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.page {
+  gap: 24px;
+  padding-block: 32px 64px;
+}
+
+.page,
+.panel,
+.stack {
+  overflow-wrap: anywhere;
+}
+
+.panel {
+  padding: 24px;
+  border: 1px solid var(--controlBorder);
+  border-radius: var(--radius);
+  background: var(--contentBg);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.row,
+.actions,
+.tabs,
+.chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.row {
+  justify-content: space-between;
+}
+
+.stack,
+.form {
+  gap: 18px;
+}
+
+.list {
+  gap: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field {
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.input,
+.form :is(input:not([type='checkbox']), select, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border-radius: 10px;
+  border: 1px solid var(--controlBorder);
+  color: var(--text);
+  background: var(--contentBg);
+  font: inherit;
+  font-weight: 400;
+  padding: 10px 12px;
+  min-height: 44px;
+}
+
+.form textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.input:focus,
+.form :is(input, textarea, select):focus {
+  outline: 2px solid var(--primary);
+  outline-offset: -1px;
+}
+
+.primary,
+.secondary,
+.danger,
+.link,
+.tabs button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 9px 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  border: 0;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.primary {
+  color: var(--headerText);
+  background: var(--submitButtonBg);
+}
+
+.primary:hover:enabled,
+a.primary:hover {
+  background: var(--submitButtonHover);
+}
+
+.secondary {
+  background: var(--controlBg);
+  color: var(--text);
+}
+
+.secondary:hover:enabled,
+a.secondary:hover {
+  background: var(--controlBorder);
+}
+
+.danger {
+  background: var(--dangerSoft);
+  color: var(--errorTextColor);
+}
+
+.link {
+  background: none;
+  color: var(--primary);
+  padding: 0;
+  min-height: 24px;
+  text-align: left;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.muted,
+.sub {
+  color: var(--textMuted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.sub {
+  display: block;
+  margin-top: 4px;
+}
+
+.error {
+  color: var(--errorTextColor);
+}
+
+.success {
+  color: var(--success);
+}
+
+.notice,
+.empty {
+  background: var(--blueSoft);
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 14px;
+}
+
+.empty {
+  text-align: center;
+  background: var(--controlBg);
+  padding: 32px;
+}
+
+.chips {
+  gap: 6px;
+}
+
+.chip,
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--controlBg);
+  border-radius: 8px;
+  padding: 5px 10px;
+}
+
+.badge {
+  color: var(--primary);
+  background: var(--blueSoft);
+}
+
+.tabs {
+  gap: 6px;
+}
+
+.tabs button {
+  background: var(--controlBg);
+  color: var(--text);
+  border-radius: 22px;
+  min-height: 36px;
+  padding: 7px 14px;
+}
+
+.tabs button[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--contentBg);
+}
+
+.tabs button span {
+  opacity: 0.8;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--blueSoft);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.text {
+  white-space: pre-wrap;
+  line-height: 1.55;
+  margin: 0;
+}
+
+@media (width <= 680px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page {
+    padding-block: 20px 36px;
+    gap: 18px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .tabs button {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+}
+
+.toggle {
+  display: none;
+}
+
+@media (width <= 880px) {
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--controlBg);
+    color: var(--text);
+    border: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+  }
+
+  .toggle[aria-expanded='false'] + div {
+    display: none;
+  }
+
+  .filterTitle {
+    display: none;
+  }
+}

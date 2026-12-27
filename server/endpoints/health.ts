@@ -1,7 +1,7 @@
 import { Router, type Request, type Response } from 'express';
 import { type HealthPositiveResponse, type HealthBadResponse } from '../../src/types/types';
 
-const healthRouter = Router();
+export const healthRouter = Router();
 
 const positiveHealthResponse: HealthPositiveResponse = {
   status: 'ok',
@@ -23,5 +23,3 @@ healthRouter.get('/health', (_req: Request, res: Response) => {
 
   return res.status(500).json(badHealthResponse);
 });
-
-export default healthRouter;

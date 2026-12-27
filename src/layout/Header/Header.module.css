@@ -1,12 +1,20 @@
 .header {
-  width: 100%;
-  background-color: var(--headerBg);
+  background: var(--contentBg);
   border-bottom: 1px solid var(--controlBorder);
 }
 
 .headerContainer {
   display: flex;
   align-items: center;
-  height: 64px;
-  gap: 25px;
+  gap: 32px;
+  min-height: 76px;
+}
+
+@media (width <= 920px) {
+  .headerContainer {
+    flex-wrap: wrap;
+    gap: 0;
+    justify-content: space-between;
+    padding-top: 12px;
+  }
 }

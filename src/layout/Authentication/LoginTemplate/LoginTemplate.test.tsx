@@ -12,13 +12,11 @@ describe('LoginTemplate', () => {
   const mockLoginUser = vi.fn();
   const mockUnwrap = vi.fn();
   const mockOnSwitchToRegister = vi.fn();
-  const mockOnModalOpen = vi.fn();
+  const mockOnAuthenticated = vi.fn();
 
   beforeEach(() => {
     vi.clearAllMocks();
     mockUnwrap.mockResolvedValue({
-      accessToken: 'mock-token',
-      tokenType: 'Bearer',
       user: {
         id: 1,
         email: 'user@test.com',
@@ -36,7 +34,10 @@ describe('LoginTemplate', () => {
 
   it('рендерит поля ввода и кнопку входа', () => {
     render(
-      <LoginTemplate onSwitchToRegister={mockOnSwitchToRegister} onModalOpen={mockOnModalOpen} />,
+      <LoginTemplate
+        onSwitchToRegister={mockOnSwitchToRegister}
+        onAuthenticated={mockOnAuthenticated}
+      />,
     );
 
     expect(screen.getByPlaceholderText('Email')).toBeInTheDocument();
@@ -47,7 +48,10 @@ describe('LoginTemplate', () => {
   it('показывает ошибки валидации при отправке пустой формы', async () => {
     const user = userEvent.setup();
     render(
-      <LoginTemplate onSwitchToRegister={mockOnSwitchToRegister} onModalOpen={mockOnModalOpen} />,
+      <LoginTemplate
+        onSwitchToRegister={mockOnSwitchToRegister}
+        onAuthenticated={mockOnAuthenticated}
+      />,
     );
 
     await user.click(screen.getByRole('button', { name: 'Войти' }));
@@ -62,7 +66,10 @@ describe('LoginTemplate', () => {
   it('показывает ошибку при некорректном формате email', async () => {
     const user = userEvent.setup();
     render(
-      <LoginTemplate onSwitchToRegister={mockOnSwitchToRegister} onModalOpen={mockOnModalOpen} />,
+      <LoginTemplate
+        onSwitchToRegister={mockOnSwitchToRegister}
+        onAuthenticated={mockOnAuthenticated}
+      />,
     );
 
     await user.type(screen.getByPlaceholderText('Email'), 'invalid-email');
@@ -80,7 +87,10 @@ describe('LoginTemplate', () => {
     const user = userEvent.setup();
 
     render(
-      <LoginTemplate onSwitchToRegister={mockOnSwitchToRegister} onModalOpen={mockOnModalOpen} />,
+      <LoginTemplate
+        onSwitchToRegister={mockOnSwitchToRegister}
+        onAuthenticated={mockOnAuthenticated}
+      />,
     );
 
     await user.type(screen.getByPlaceholderText('Email'), 'user@test.com');
@@ -95,7 +105,9 @@ describe('LoginTemplate', () => {
         password: 'password123',
       });
       expect(mockUnwrap).toHaveBeenCalledTimes(1);
-      expect(mockOnModalOpen).toHaveBeenCalledWith(false);
+      expect(mockOnAuthenticated).toHaveBeenCalledWith(
+        expect.objectContaining({ role: 'candidate' }),
+      );
     });
   });
 
@@ -106,7 +118,10 @@ describe('LoginTemplate', () => {
     ]);
 
     render(
-      <LoginTemplate onSwitchToRegister={mockOnSwitchToRegister} onModalOpen={mockOnModalOpen} />,
+      <LoginTemplate
+        onSwitchToRegister={mockOnSwitchToRegister}
+        onAuthenticated={mockOnAuthenticated}
+      />,
     );
 
     const submitBtn = screen.getByRole('button', { name: 'Вход...' });
@@ -118,7 +133,10 @@ describe('LoginTemplate', () => {
     const user = userEvent.setup();
 
     render(
-      <LoginTemplate onSwitchToRegister={mockOnSwitchToRegister} onModalOpen={mockOnModalOpen} />,
+      <LoginTemplate
+        onSwitchToRegister={mockOnSwitchToRegister}
+        onAuthenticated={mockOnAuthenticated}
+      />,
     );
 
     const switchBtn = screen.getByRole('button', { name: 'Зарегистрироваться' });
@@ -135,7 +153,7 @@ describe('LoginTemplate', () => {
       <LoginTemplate
         serverError="Неверный логин или пароль"
         onSwitchToRegister={mockOnSwitchToRegister}
-        onModalOpen={mockOnModalOpen}
+        onAuthenticated={mockOnAuthenticated}
       />,
     );
 

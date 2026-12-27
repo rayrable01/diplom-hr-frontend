@@ -36,5 +36,3 @@ export const ProtectedRoute: FC<ProtectedRouteProps> = ({ children, role, isPubl
 
   return <>{children}</>;
 };
-
-export default ProtectedRoute;

@@ -1,7 +1,6 @@
-import type { FC } from 'react';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FC } from 'react';
 import { Clock, GraduationCap } from 'lucide-react';
-import Modal from '@/ui/Modal/Modal';
+import { Modal } from '@/ui/Modal/Modal';
 import styles from './ConfidentialModal.module.css';
 
 export interface ConfidentialModalProps {
@@ -10,7 +9,9 @@ export interface ConfidentialModalProps {
 
 export const ConfidentialModal: FC<ConfidentialModalProps> = ({ autoCloseDelay = 10000 }) => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(true);
+
   const initialSeconds = Math.max(0, Math.ceil(autoCloseDelay / 1000));
+
   const [remainingSec, setRemainingSec] = useState<number>(initialSeconds);
 
   const handleClose = () => {
@@ -25,8 +26,10 @@ export const ConfidentialModal: FC<ConfidentialModalProps> = ({ autoCloseDelay =
         if (prev <= 1) {
           clearInterval(intervalId);
           setIsModalOpen(false);
+
           return 0;
         }
+
         return prev - 1;
       });
     }, 1000);
@@ -79,5 +82,3 @@ export const ConfidentialModal: FC<ConfidentialModalProps> = ({ autoCloseDelay =
     </Modal>
   );
 };
-
-export default ConfidentialModal;

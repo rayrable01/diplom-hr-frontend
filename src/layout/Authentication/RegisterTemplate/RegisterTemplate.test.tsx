@@ -12,7 +12,7 @@ describe('RegisterTemplate', () => {
   const mockRegisterUser = vi.fn();
   const mockUnwrap = vi.fn();
   const mockOnSwitchToLogin = vi.fn();
-  const mockOnModalOpen = vi.fn();
+  const mockOnAuthenticated = vi.fn();
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -34,7 +34,10 @@ describe('RegisterTemplate', () => {
 
   it('рендерит все поля формы и свитчер роли', () => {
     render(
-      <RegisterTemplate onSwitchToLogin={mockOnSwitchToLogin} onModalOpen={mockOnModalOpen} />,
+      <RegisterTemplate
+        onSwitchToLogin={mockOnSwitchToLogin}
+        onAuthenticated={mockOnAuthenticated}
+      />,
     );
 
     expect(screen.getByRole('button', { name: 'Ищу работу' })).toBeInTheDocument();
@@ -50,7 +53,10 @@ describe('RegisterTemplate', () => {
   it('показывает ошибки валидации при отправке пустой формы', async () => {
     const user = userEvent.setup();
     render(
-      <RegisterTemplate onSwitchToLogin={mockOnSwitchToLogin} onModalOpen={mockOnModalOpen} />,
+      <RegisterTemplate
+        onSwitchToLogin={mockOnSwitchToLogin}
+        onAuthenticated={mockOnAuthenticated}
+      />,
     );
 
     await user.click(screen.getByRole('button', { name: 'Зарегистрироваться' }));
@@ -67,7 +73,10 @@ describe('RegisterTemplate', () => {
   it('показывает ошибку, если пароли не совпадают', async () => {
     const user = userEvent.setup();
     render(
-      <RegisterTemplate onSwitchToLogin={mockOnSwitchToLogin} onModalOpen={mockOnModalOpen} />,
+      <RegisterTemplate
+        onSwitchToLogin={mockOnSwitchToLogin}
+        onAuthenticated={mockOnAuthenticated}
+      />,
     );
 
     await user.type(screen.getByPlaceholderText('Имя'), 'Иван');
@@ -88,7 +97,10 @@ describe('RegisterTemplate', () => {
     const user = userEvent.setup();
 
     render(
-      <RegisterTemplate onSwitchToLogin={mockOnSwitchToLogin} onModalOpen={mockOnModalOpen} />,
+      <RegisterTemplate
+        onSwitchToLogin={mockOnSwitchToLogin}
+        onAuthenticated={mockOnAuthenticated}
+      />,
     );
 
     // Переключаем свитчер на "Ищу сотрудника" (hr)
@@ -111,7 +123,7 @@ describe('RegisterTemplate', () => {
         role: 'hr',
       });
       expect(mockUnwrap).toHaveBeenCalledTimes(1);
-      expect(mockOnModalOpen).toHaveBeenCalledWith(false);
+      expect(mockOnAuthenticated).toHaveBeenCalledWith(expect.objectContaining({ role: 'hr' }));
     });
   });
 
@@ -119,7 +131,10 @@ describe('RegisterTemplate', () => {
     const user = userEvent.setup();
 
     render(
-      <RegisterTemplate onSwitchToLogin={mockOnSwitchToLogin} onModalOpen={mockOnModalOpen} />,
+      <RegisterTemplate
+        onSwitchToLogin={mockOnSwitchToLogin}
+        onAuthenticated={mockOnAuthenticated}
+      />,
     );
 
     const switchBtn = screen.getByRole('button', { name: 'Войти' });

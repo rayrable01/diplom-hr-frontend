@@ -1,38 +1,42 @@
-import { ChevronDown } from 'lucide-react';
-import clsx from 'clsx';
+import { Switches } from '@/ui/Workspace/Switches';
+import ui from '@/ui/Workspace/Workspace.module.css';
 import styles from './VacanciesFilterBar.module.css';
+import type { VacancyFilters } from '@/types/vacancies';
 
-export const VacanciesFilterBar = () => {
+interface Props {
+  filter: VacancyFilters;
+  change: (patch: Partial<VacancyFilters>) => void;
+  all: number;
+  saved: number;
+  applied: number;
+  signedIn: boolean;
+}
+
+export const VacanciesFilterBar = ({ filter, change, all, saved, applied, signedIn }: Props) => {
   return (
-    <div className={styles.filterBarContainer}>
-      <div className={styles.tabsList} role="tablist">
-        <button
-          type="button"
-          role="tab"
-          aria-selected="true"
-          className={clsx(styles.tabButton, styles.tabButtonActive)}
-        >
-          <span>Все вакансии</span>
-          <span className={styles.badge}>1248</span>
-        </button>
-
-        <button type="button" role="tab" aria-selected="false" className={styles.tabButton}>
-          <span>Отклики</span>
-          <span className={clsx(styles.badge, styles.badgeInactive)}>47</span>
-        </button>
-
-        <button type="button" role="tab" aria-selected="false" className={styles.tabButton}>
-          <span>Избранные</span>
-          <span className={clsx(styles.badge, styles.badgeInactive)}>12</span>
-        </button>
-      </div>
-
-      <button type="button" className={styles.sortButton}>
-        <span>Сортировка: по релевантности</span>
-        <ChevronDown size={16} />
-      </button>
+    <div className={ui.row}>
+      {signedIn ? (
+        <Switches
+          label="Мои вакансии"
+          value={filter.tab}
+          onChange={(tab) => change({ tab })}
+          options={[
+            ['all', 'Все', all],
+            ['saved', 'Избранное', saved],
+            ['applied', 'Отклики', applied],
+          ]}
+        />
+      ) : null}
+      <select
+        className={styles.sort}
+        aria-label="Сортировка вакансий"
+        value={filter.sort}
+        onChange={(event) => change({ sort: event.target.value })}
+      >
+        <option value="default">По умолчанию</option>
+        <option value="new">Сначала новые</option>
+        <option value="salary">По доходу</option>
+      </select>
     </div>
   );
 };
-
-export default VacanciesFilterBar;

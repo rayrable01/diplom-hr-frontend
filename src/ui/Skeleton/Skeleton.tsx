@@ -15,6 +15,7 @@ export interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {
 
 const formatDimension = (value?: string | number): string | undefined => {
   if (value === undefined) return undefined;
+
   return typeof value === 'number' ? `${value}px` : value;
 };
 
@@ -43,5 +44,3 @@ export const Skeleton: FC<SkeletonProps> = ({
     />
   );
 };
-
-export default Skeleton;

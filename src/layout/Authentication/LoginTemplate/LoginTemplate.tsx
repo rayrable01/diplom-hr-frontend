@@ -2,20 +2,20 @@ import type { FC } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import clsx from 'clsx';
-import { loginFormSchema, type LoginFormValues, type LoginRequest } from '@/types/auth';
+import { loginFormSchema, type LoginFormValues, type LoginRequest, type User } from '@/types/auth';
 import styles from './LoginTemplate.module.css';
 import { useLoginMutation } from '@/api/login';
 
 export interface LoginTemplateProps {
   serverError?: string | null;
   onSwitchToRegister: (arg: 'register') => void;
-  onModalOpen: (arg: boolean) => void;
+  onAuthenticated: (user: User) => void;
 }
 
 export const LoginTemplate: FC<LoginTemplateProps> = ({
   serverError,
   onSwitchToRegister,
-  onModalOpen,
+  onAuthenticated,
 }) => {
   const {
     register,
@@ -30,7 +30,7 @@ export const LoginTemplate: FC<LoginTemplateProps> = ({
     mode: 'onBlur',
   });
 
-  const [loginUser, { isLoading }] = useLoginMutation();
+  const [loginUser, { isLoading, isError }] = useLoginMutation();
 
   const handleFormSubmit = async (values: LoginFormValues) => {
     const request: LoginRequest = {
@@ -38,13 +38,20 @@ export const LoginTemplate: FC<LoginTemplateProps> = ({
       password: values.password,
     };
 
-    await loginUser(request).unwrap();
+    const response = await loginUser(request)
+      .unwrap()
+      .catch(() => undefined);
 
-    onModalOpen(false);
+    if (response) onAuthenticated(response.user);
   };
 
   return (
     <form className={styles.form} onSubmit={handleSubmit(handleFormSubmit)} noValidate>
+      {isError ? (
+        <div role="alert" className={styles.serverError}>
+          Не удалось войти. Проверьте почту и пароль.
+        </div>
+      ) : null}
       {serverError && <div className={styles.serverError}>{serverError}</div>}
 
       {/* Email */}
@@ -94,5 +101,3 @@ export const LoginTemplate: FC<LoginTemplateProps> = ({
     </form>
   );
 };
-
-export default LoginTemplate;

@@ -1,6 +1,6 @@
 import { Router, type Request, type Response } from 'express';
 
-const configRouter = Router();
+export const configRouter = Router();
 
 const featureToggles = {
   features: {
@@ -12,5 +12,3 @@ const featureToggles = {
 configRouter.get('/config', (_req: Request, res: Response) => {
   return res.status(200).json(featureToggles);
 });
-
-export default configRouter;
