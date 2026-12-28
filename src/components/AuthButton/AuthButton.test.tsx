@@ -29,9 +29,9 @@ describe('Вход и выход через шапку', () => {
     vi.stubGlobal('fetch', async (request: Request) => {
       const path = new URL(request.url).pathname;
 
-      if (path === '/api/auth/me') return Response.json(null);
-      if (path === '/api/auth/logout') return new Response(null, { status: 204 });
-      if (path === '/api/login') {
+      if (path === '/dev/auth/me') return Response.json(null);
+      if (path === '/dev/auth/logout') return new Response(null, { status: 204 });
+      if (path === '/dev/login') {
         const credentials = await request.json();
 
         return credentials.password === 'correct'

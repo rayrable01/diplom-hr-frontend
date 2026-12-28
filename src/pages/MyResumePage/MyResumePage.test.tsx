@@ -42,8 +42,8 @@ it('не показывает резюме первого аккаунта пр�
   vi.stubGlobal('fetch', async (request: Request) => {
     const path = new URL(request.url).pathname;
 
-    if (path === '/api/auth/me') return Response.json(currentUser);
-    if (path === '/api/candidate/resume') return getResume();
+    if (path === '/dev/auth/me') return Response.json(currentUser);
+    if (path === '/dev/candidate/resume') return getResume();
 
     throw new Error(`Неожиданный запрос ${path}`);
   });

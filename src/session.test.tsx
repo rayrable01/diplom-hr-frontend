@@ -31,12 +31,12 @@ const openProfile = async () => {
   vi.stubGlobal('fetch', async (request: Request) => {
     const path = new URL(request.url).pathname;
 
-    if (path === '/api/auth/me') return request.method === 'PATCH' ? save() : getMe();
-    if (path === '/api/auth/logout') return logout();
-    if (path === '/api/candidate/resume') return Response.json(application.resumeSnapshot);
-    if (path === '/api/config') return Response.json({ features: {} });
-    if (path === '/api/health') return Response.json({ status: 'ok' });
-    if (path === '/api/vacancies') return Response.json([]);
+    if (path === '/dev/auth/me') return request.method === 'PATCH' ? save() : getMe();
+    if (path === '/dev/auth/logout') return logout();
+    if (path === '/dev/candidate/resume') return Response.json(application.resumeSnapshot);
+    if (path === '/dev/config') return Response.json({ features: {} });
+    if (path === '/dev/health') return Response.json({ status: 'ok' });
+    if (path === '/dev/vacancies') return Response.json([]);
 
     throw new Error(`Неожиданный запрос ${path}`);
   });

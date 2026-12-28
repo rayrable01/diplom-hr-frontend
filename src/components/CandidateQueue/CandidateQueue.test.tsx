@@ -32,11 +32,11 @@ const setup = (view: 'incoming' | 'analytics' = 'incoming') => {
   };
   vi.stubGlobal('fetch', async (request: Request) => {
     const path = new URL(request.url).pathname;
-    if (path === '/api/config') return Response.json({ features: { aiScoring: true } });
-    if (path === '/api/recruiter/1/progress') return responses.progress();
-    if (path === '/api/recruiter/1/ranking') return responses.ranking();
-    if (path === '/api/recruiter/1/applications') return responses.queue();
-    if (path === '/api/recruiter/1/applications/12' && request.method === 'PATCH')
+    if (path === '/dev/config') return Response.json({ features: { aiScoring: true } });
+    if (path === '/dev/recruiter/1/progress') return responses.progress();
+    if (path === '/dev/recruiter/1/ranking') return responses.ranking();
+    if (path === '/dev/recruiter/1/applications') return responses.queue();
+    if (path === '/dev/recruiter/1/applications/12' && request.method === 'PATCH')
       return responses.decide();
     throw new Error(`Неожиданный запрос ${path}`);
   });

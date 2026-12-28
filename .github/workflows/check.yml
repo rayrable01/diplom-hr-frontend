@@ -44,6 +44,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - run: cp .env.example .env
+
       - name: Run unit tests
         run: npm run test:run
 
@@ -66,6 +68,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - run: cp .env.example .env
+
       - name: Build production bundle
         run: npm run build
 
@@ -77,6 +81,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - run: cp .env.example .env
 
       - name: Build Docker image
         run: docker build -t diplom-hr-frontend .
