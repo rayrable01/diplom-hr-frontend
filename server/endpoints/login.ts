@@ -1,22 +1,19 @@
-import { Router, type Request, type Response } from 'express';
-import type { LoginResponse } from '../../src/types/auth';
+import { Router } from 'express';
+import { loginRequestSchema } from '../../src/types/auth';
+import { authenticate, startSession } from '../session';
 
-const loginRouter = Router();
+export const loginRouter = Router();
 
-const loginSuccessResponse: LoginResponse = {
-  accessToken: 'mock-access-token',
-  tokenType: 'Bearer',
-  user: {
-    id: 1,
-    email: 'candidate@example.com',
-    role: 'candidate',
-    fullName: 'Иван Иванов',
-    createdAt: '2026-03-01T12:00:00.000Z',
-  },
-};
+loginRouter.post('/login', async (request, response) => {
+  const credentials = loginRequestSchema.safeParse(request.body);
 
-loginRouter.post('/login', (_req: Request, res: Response) => {
-  return res.status(200).json(loginSuccessResponse);
+  if (!credentials.success) return response.sendStatus(400);
+
+  const { email, password } = credentials.data;
+  const user = await authenticate(email, password);
+
+  if (!user) return response.sendStatus(401);
+
+  startSession(request, response, user);
+  response.json({ user });
 });
-
-export default loginRouter;

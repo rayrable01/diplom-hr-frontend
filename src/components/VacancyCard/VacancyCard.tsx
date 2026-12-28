@@ -1,71 +1,107 @@
-import type { FC } from 'react';
-import { MapPin, Heart, CheckIcon } from 'lucide-react';
-import styles from './VacancyCard.module.css';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Heart, Check, Building2 } from 'lucide-react';
+import { useGetMeQuery } from '@/api/auth';
+import { useSetFavoriteMutation } from '@/api/applications';
 import type { Vacancy } from '@/types/vacancies';
+import { date, salary, experience } from '@/utils/display';
+import { ApplyDialog } from '@/components/ApplyDialog/ApplyDialog';
+import { Chips } from '@/ui/Workspace/Chips';
+import ui from '@/ui/Workspace/Workspace.module.css';
+import styles from './VacancyCard.module.css';
 
-export interface VacancyCardProps {
+interface Props {
   vacancyData: Vacancy;
+  applied: boolean;
+  saved: boolean;
 }
 
-export const VacancyCard: FC<VacancyCardProps> = ({ vacancyData }) => {
-  const firstLetter = vacancyData.company[0];
+export const VacancyCard = ({ vacancyData: vacancy, applied, saved }: Props) => {
+  const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+
+  const { data: user } = useGetMeQuery();
+  const [setFavorite, favoriteState] = useSetFavoriteMutation();
 
   return (
-    <article className={styles.card}>
-      <div
-        className={styles.logo}
-        style={{
-          backgroundColor: 'red',
-          color: 'white',
-          borderRadius: 'red',
-        }}
-        aria-hidden="true"
-      >
-        {firstLetter}
-      </div>
-
-      {/* Основная информация */}
-      <div className={styles.mainInfo}>
-        <h3 className={styles.title}>{vacancyData.title}</h3>
-
-        <div className={styles.companyRow}>
-          <span>{vacancyData.company}</span>
-          <CheckIcon size={15} />
-        </div>
-
-        <div className={styles.metaRow}>
-          <div className={styles.metaItem}>
-            <span>Москва</span>
-            <MapPin size={14} />
+    <li className={styles.card}>
+      <div className={ui.stack}>
+        <div className={styles.header}>
+          <div>
+            <button
+              className={styles.title}
+              aria-expanded={expanded}
+              onClick={() => setExpanded(!expanded)}
+            >
+              {vacancy.title}
+            </button>
+            <h3 className={styles.salary}>{salary(vacancy.salaryMin, vacancy.salaryMax)}</h3>
           </div>
-          <span className={styles.metaDot}>•</span>
-          <span>от {vacancyData.requiredExperienceInYears} года опыта</span>
+
+          {user?.role === 'candidate' ? (
+            <button
+              className={styles.favorite}
+              disabled={favoriteState.isLoading}
+              onClick={() => setFavorite({ id: vacancy.id, saved: !saved })}
+              aria-pressed={saved}
+              aria-label={saved ? 'Убрать из избранного' : 'Добавить в избранное'}
+            >
+              <Heart size={23} fill={saved ? 'currentColor' : 'none'} />
+            </button>
+          ) : null}
         </div>
 
-        {/* Теги технологий */}
-        <div className={styles.tagsRow}>
-          {vacancyData.requiredSkills.map((tag) => (
-            <span key={tag} className={styles.tag}>
-              {tag}
-            </span>
-          ))}
+        <div className={ui.actions}>
+          <span className={ui.chip}>
+            {vacancy.requiredExperienceInYears
+              ? experience(vacancy.requiredExperienceInYears)
+              : 'Без опыта'}
+          </span>
+          <span className={ui.chip}>{vacancy.format}</span>
+        </div>
+
+        <div>
+          <span className={styles.company}>
+            <Building2 size={17} />
+            {vacancy.company}
+          </span>
+          <span className={ui.sub}>{vacancy.city}</span>
+        </div>
+
+        {expanded ? (
+          <>
+            <p className={ui.text}>{vacancy.description}</p>
+            <Chips items={vacancy.requiredSkills} />
+          </>
+        ) : null}
+        {favoriteState.isError ? <span role="alert">Не удалось обновить избранное</span> : null}
+        <div className={ui.row}>
+          <div className={ui.actions}>
+            {!user ? (
+              <span className={ui.muted}>Войдите, чтобы откликнуться</span>
+            ) : user.role !== 'candidate' ? null : applied ? (
+              <Link className={ui.secondary} to="/applications">
+                <Check size={17} />
+                Вы откликнулись
+              </Link>
+            ) : (
+              <button className={ui.primary} onClick={() => setOpen(true)}>
+                Откликнуться
+              </button>
+            )}
+            <button
+              className={ui.link}
+              aria-expanded={expanded}
+              onClick={() => setExpanded(!expanded)}
+            >
+              {expanded ? 'Свернуть' : 'Подробнее'}
+            </button>
+          </div>
+          <span className={ui.muted}>{date(vacancy.createdAt)}</span>
         </div>
       </div>
 
-      {/* Колонка действий и зарплаты */}
-      <div className={styles.actionsColumn}>
-        <div className={styles.actionsTopRow}>
-          <span className={styles.salary}>{vacancyData.salaryMax} руб.</span>
-          <button type="button" className={styles.favoriteButton} aria-label="Добавить в избранное">
-            <Heart size={20} />
-          </button>
-          <button type="button" className={styles.applyButton}>
-            Откликнуться
-          </button>
-        </div>
-      </div>
-    </article>
+      {open ? <ApplyDialog vacancy={vacancy} close={() => setOpen(false)} /> : null}
+    </li>
   );
 };
-
-export default VacancyCard;

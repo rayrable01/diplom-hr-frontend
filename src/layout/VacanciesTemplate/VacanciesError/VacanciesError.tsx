@@ -34,5 +34,3 @@ export const VacanciesError: FC<VacanciesErrorProps> = ({
     </div>
   );
 };
-
-export default VacanciesError;

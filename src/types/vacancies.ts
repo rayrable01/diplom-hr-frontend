@@ -1,56 +1,54 @@
 import z from 'zod';
 
-export const vacancySchema = z.object({
-  id: z.string(),
-  creatorId: z.string(),
-  title: z.string(),
-  company: z.string(),
-  description: z.string(),
-  requiredExperienceInYears: z.number(),
-  requiredSkills: z.array(z.string()),
-  salaryMin: z.number(),
-  salaryMax: z.number(),
-  status: z.string(),
-  createdAt: z.string(),
-});
+export const createVacancyRequestSchema = z
+  .object({
+    title: z.string().trim().min(1),
+    company: z.string().trim().min(1),
+    description: z.string().trim().min(1),
+    city: z.string().trim().min(1),
+    format: z.enum(['Офис', 'Гибрид', 'Удалённо']),
+    requiredExperienceInYears: z.number().min(0).max(100),
+    requiredSkills: z.array(z.string().trim().min(1)).min(1),
+    salaryMin: z.number().int().nonnegative(),
+    salaryMax: z.number().int().nonnegative(),
+    status: z.enum(['active', 'draft', 'archived']),
+    questions: z.array(z.string()),
+  })
+  .refine((vacancy) => !vacancy.salaryMax || vacancy.salaryMax >= vacancy.salaryMin);
+
+export const vacancySchema = z
+  .object({
+    title: z.string().trim().min(1),
+    company: z.string().trim().min(1),
+    description: z.string().trim().min(1),
+    city: z.string().trim().min(1),
+    format: z.enum(['Офис', 'Гибрид', 'Удалённо']),
+    requiredExperienceInYears: z.number().min(0).max(100),
+    requiredSkills: z.array(z.string().trim().min(1)).min(1),
+    salaryMin: z.number().int().nonnegative(),
+    salaryMax: z.number().int().nonnegative(),
+    status: z.enum(['active', 'draft', 'archived']),
+    questions: z.array(z.string()),
+
+    id: z.string(),
+    creatorId: z.string(),
+    createdAt: z.string(),
+    applicationsCount: z.number().optional(),
+  })
+  .refine((vacancy) => !vacancy.salaryMax || vacancy.salaryMax >= vacancy.salaryMin);
 
 export const vacancyResponseSchema = z.array(vacancySchema);
 
-export const createVacancyRequestSchema = z.object({
-  title: z.string(),
-  description: z.string(),
-  company: z.string(),
-  requiredExperienceYears: z.number(),
-  requiredSkills: z.array(z.string()),
-  salaryMin: z.number(),
-  salaryMax: z.number(),
-  status: z.string(),
-});
-
-export const createVacancyResponseSchema = z.object({
-  id: z.number(),
-  creatorId: z.number(),
-  title: z.string(),
-  company: z.string(),
-  description: z.string(),
-  requiredExperienceYears: z.number(),
-  requiredSkills: z.array(z.string()),
-  salaryMin: z.number(),
-  salaryMax: z.number(),
-  status: z.string(),
-  createdAt: z.string(),
-});
-
-export const deleteVacancyResponseSchema = z.object({
-  message: z.string(),
-  id: z.number(),
-  status: z.string(),
-});
-
 export type Vacancy = z.infer<typeof vacancySchema>;
-export type VacancyResponse = z.infer<typeof vacancyResponseSchema>;
-
+export type VacancyResponse = Vacancy[];
 export type CreateVacancyRequest = z.infer<typeof createVacancyRequestSchema>;
-export type CreateVacancyResponse = z.infer<typeof createVacancyResponseSchema>;
 
-export type DeleteVacancyReponse = z.infer<typeof deleteVacancyResponseSchema>;
+export interface VacancyFilters {
+  search: string;
+  city: string;
+  format: string;
+  experience: string;
+  salary: string;
+  sort: string;
+  tab: string;
+}

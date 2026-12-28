@@ -1,9 +1,9 @@
 import z from 'zod';
 
 export const registerRequestSchema = z.object({
-  email: z.email(),
-  password: z.string(),
-  fullName: z.string(),
+  email: z.email().toLowerCase(),
+  password: z.string().min(6),
+  fullName: z.string().trim().min(2),
   role: z.enum(['candidate', 'hr']),
 });
 
@@ -32,8 +32,8 @@ export const registerResponseSchema = z.object({
 });
 
 export const loginRequestSchema = z.object({
-  email: z.email(),
-  password: z.string(),
+  email: z.email().toLowerCase(),
+  password: z.string().min(1),
 });
 
 export const loginFormSchema = z.object({
@@ -44,16 +44,17 @@ export const loginFormSchema = z.object({
 export type LoginFormValues = z.infer<typeof loginFormSchema>;
 
 export const userSchema = z.object({
+  city: z.string().optional(),
+  phone: z.string().optional(),
+  notifications: z.boolean().optional(),
   id: z.number(),
-  email: z.email(),
+  email: z.email().toLowerCase(),
   role: z.enum(['candidate', 'hr']),
   fullName: z.string(),
   createdAt: z.string(),
 });
 
 export const LoginResponseSchema = z.object({
-  accessToken: z.string(),
-  tokenType: z.string(),
   user: userSchema,
 });
 

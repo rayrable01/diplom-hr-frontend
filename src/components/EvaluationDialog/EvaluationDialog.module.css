@@ -1,0 +1,26 @@
+.parts {
+  border: 1px solid var(--controlBorder);
+  border-radius: 14px;
+  padding: 0 16px;
+}
+
+.part {
+  display: grid;
+  grid-template-columns: 1fr 84px 18px;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.part + .part {
+  border-top: 1px solid var(--controlBorder);
+}
+
+.part input {
+  text-align: right;
+}
+
+.total {
+  font-size: 17px;
+  font-weight: 600;
+}

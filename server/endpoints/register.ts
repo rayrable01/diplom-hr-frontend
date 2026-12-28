@@ -1,18 +1,19 @@
-import { Router, type Request, type Response } from 'express';
-import type { RegisterResponse } from '../../src/types/auth';
+import { Router } from 'express';
+import { registerRequestSchema } from '../../src/types/auth';
+import { createAccount, startSession } from '../session';
 
-const registerRouter = Router();
+export const registerRouter = Router();
 
-const registerSuccessResponse: RegisterResponse = {
-  id: 0,
-  email: 'dyablo@gmail.com',
-  role: 'candidate',
-  fullName: 'Danil G',
-  createdAt: '2026-11-11T21:50:55.452Z',
-};
+registerRouter.post('/register', async (request, response) => {
+  const registration = registerRequestSchema.safeParse(request.body);
 
-registerRouter.post('/register', (_req: Request, res: Response) => {
-  return res.status(200).json(registerSuccessResponse);
+  if (!registration.success) return response.sendStatus(400);
+
+  const { password, ...profile } = registration.data;
+  const user = await createAccount(profile, password);
+
+  if (!user) return response.sendStatus(409);
+
+  startSession(request, response, user);
+  response.status(201).json(user);
 });
-
-export default registerRouter;

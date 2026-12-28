@@ -1,11 +1,21 @@
 .list {
   display: flex;
   align-items: center;
-  width: 100%;
-  gap: 50px;
+  flex: 1;
+  gap: 24px;
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: none;
 }
 
 .skeletonItem {
   display: flex;
-  align-items: center;
+}
+
+@media (width <= 920px) {
+  .list {
+    order: 3;
+    flex-basis: 100%;
+    gap: 20px;
+  }
 }

@@ -1,17 +1,11 @@
-import Container from '@/ui/Container/Container';
-import styles from './VacanciesPage.module.css';
-import { FiltersTemplate } from '@/layout/FiltersTemplate/FiltersTemplate';
+import { Container } from '@/ui/Container/Container';
 import { VacanciesTemplate } from '@/layout/VacanciesTemplate/VacanciesTemplate';
+import ui from '@/ui/Workspace/Workspace.module.css';
 
-const VacanciesPage = () => {
+export const VacanciesPage = () => {
   return (
-    <section className={styles.section}>
-      <Container className={styles.container}>
-        <FiltersTemplate />
-        <VacanciesTemplate />
-      </Container>
-    </section>
+    <Container className={ui.page}>
+      <VacanciesTemplate />
+    </Container>
   );
 };
-
-export default VacanciesPage;

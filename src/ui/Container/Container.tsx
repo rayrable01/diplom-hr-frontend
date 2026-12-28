@@ -24,5 +24,3 @@ export const Container = ({
     </Component>
   );
 };
-
-export default Container;

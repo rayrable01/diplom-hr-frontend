@@ -1,18 +1,39 @@
-import { Router, type Request, type Response } from 'express';
-import type { User } from '../../src/types/auth';
+import { Router } from 'express';
+import { currentUser, endSession, users } from '../session';
+import { userSchema } from '../../src/types/auth';
 
-const authRouter = Router();
+export const authRouter = Router();
 
-const mockUser: User = {
-  id: 1,
-  email: 'candidate@example.com',
-  role: 'candidate',
-  fullName: 'Иван Иванов',
-  createdAt: '2026-03-01T12:00:00.000Z',
-};
-
-authRouter.get(['/auth/me', '/api/auth/me'], (_req: Request, res: Response) => {
-  return res.status(200).json(mockUser);
+authRouter.get('/auth/me', (request, response) => {
+  response.json(currentUser(request) ?? null);
 });
 
-export default authRouter;
+authRouter.post('/auth/logout', (request, response) => {
+  endSession(request, response);
+  response.sendStatus(204);
+});
+
+authRouter.patch('/auth/me', (request, response) => {
+  const user = currentUser(request);
+
+  if (!user) return response.sendStatus(401);
+
+  const profile = userSchema.safeParse({
+    ...user,
+    ...request.body,
+    id: user.id,
+    role: user.role,
+    createdAt: user.createdAt,
+  });
+
+  if (!profile.success || !profile.data.fullName.trim()) return response.sendStatus(400);
+
+  const emailTaken = users.some(
+    (account) => account !== user && account.email === profile.data.email,
+  );
+
+  if (emailTaken) return response.sendStatus(409);
+
+  Object.assign(user, profile.data);
+  response.json(user);
+});

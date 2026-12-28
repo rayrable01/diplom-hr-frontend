@@ -2,20 +2,25 @@ import type { FC } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import clsx from 'clsx';
-import { registerFormSchema, type RegisterFormValues, type RegisterRequest } from '@/types/auth';
+import {
+  registerFormSchema,
+  type RegisterFormValues,
+  type RegisterRequest,
+  type User,
+} from '@/types/auth';
 import styles from './RegisterTemplate.module.css';
 import { useRegisterMutation } from '@/api/register';
 
 export interface RegisterTemplateProps {
   serverError?: string | null;
   onSwitchToLogin: (arg: 'auth') => void;
-  onModalOpen: (arg: boolean) => void;
+  onAuthenticated: (user: User) => void;
 }
 
 export const RegisterTemplate: FC<RegisterTemplateProps> = ({
   serverError,
   onSwitchToLogin,
-  onModalOpen,
+  onAuthenticated,
 }) => {
   const {
     register,
@@ -36,7 +41,7 @@ export const RegisterTemplate: FC<RegisterTemplateProps> = ({
     mode: 'onBlur',
   });
 
-  const [registerUser, { isLoading }] = useRegisterMutation();
+  const [registerUser, { isLoading, isError }] = useRegisterMutation();
 
   const selectedRole = useWatch({ control, name: 'role' }) ?? 'candidate';
 
@@ -46,20 +51,29 @@ export const RegisterTemplate: FC<RegisterTemplateProps> = ({
 
   const handleFormSubmit = async (values: RegisterFormValues) => {
     const fullName = `${values.firstName} ${values.lastName}`;
+
     const request: RegisterRequest = {
       email: values.email,
       password: values.password,
-      fullName: fullName,
+      fullName,
       role: values.role,
     };
 
-    await registerUser(request).unwrap();
+    const account = await registerUser(request)
+      .unwrap()
+      .catch(() => undefined);
 
-    onModalOpen(false);
+    if (account) onAuthenticated(account);
   };
 
   return (
     <form className={styles.form} onSubmit={handleSubmit(handleFormSubmit)} noValidate>
+      <small>Для демонстрации используйте вымышленные данные и отдельный пароль.</small>
+      {isError ? (
+        <div role="alert" className={styles.serverError}>
+          Почта уже используется или данные неверны.
+        </div>
+      ) : null}
       {/* Свитчер роли: Ищу работу / Ищу сотрудника */}
       <div className={styles.roleSwitcher} role="group" aria-label="Выбор роли">
         <button
@@ -174,5 +188,3 @@ export const RegisterTemplate: FC<RegisterTemplateProps> = ({
     </form>
   );
 };
-
-export default RegisterTemplate;

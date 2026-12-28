@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router-dom';
 import { store } from './store/index.ts';
-import App from './App.tsx';
+import { App } from './App.tsx';
 
 describe('App', () => {
   it('рендерит приложение с Header и LogoLink', () => {

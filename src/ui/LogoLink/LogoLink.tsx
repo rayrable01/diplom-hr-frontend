@@ -27,5 +27,3 @@ export const LogoLink = ({
     </Link>
   );
 };
-
-export default LogoLink;

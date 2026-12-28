@@ -1,15 +1,18 @@
 .container {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  flex: 1;
-  width: 100%;
-  min-width: 0;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 40px;
 }
 
-.cardsList {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
+.count {
+  font-size: 0.75em;
+  color: var(--textMuted);
+  font-weight: 500;
+}
+
+@media (width <= 880px) {
+  .container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
 }

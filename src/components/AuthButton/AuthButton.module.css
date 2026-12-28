@@ -1,7 +1,51 @@
-.button {
-  background-color: transparent;
-  border: none;
-  color: var(--headerText);
-  font-size: 16px;
+.group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.button,
+.login {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--controlBg);
+  color: var(--text);
+  font-size: 14px;
   font-weight: 500;
+  padding: 10px 14px;
+}
+
+.button:hover {
+  background: var(--controlBorder);
+}
+
+.login {
+  color: var(--primary);
+  background: var(--blueSoft);
+}
+
+.avatar {
+  background: var(--blueSoft);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  font-weight: 600;
+}
+
+@media (width <= 480px) {
+  .group {
+    gap: 6px;
+  }
+
+  .button,
+  .login {
+    font-size: 13px;
+    padding: 9px 10px;
+  }
 }

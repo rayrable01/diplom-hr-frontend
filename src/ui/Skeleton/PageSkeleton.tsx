@@ -19,5 +19,3 @@ export const PageSkeleton: FC = () => {
     </Container>
   );
 };
-
-export default PageSkeleton;

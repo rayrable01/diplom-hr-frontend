@@ -1,87 +1,52 @@
-.headerContainer {
+.search {
+  display: flex;
+  gap: 12px;
+}
+
+.box {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  width: 100%;
-}
-
-.titleSection {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.mainTitle {
-  font-size: 32px;
-  font-weight: 800;
-  color: var(--text);
-  margin: 0;
-  letter-spacing: -0.02em;
-}
-
-.subtitle {
-  font-size: 14px;
-  color: var(--textMuted);
-  margin: 0;
-}
-
-.promoCard {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  background-color: rgb(37 99 235 / 5%);
-  border: 1px solid rgb(37 99 235 / 15%);
-  border-radius: 16px;
-  padding: 14px 20px;
-  flex-shrink: 0;
-}
-
-.promoIconBox {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  background-color: #2563eb;
-  color: #fff;
+  gap: 12px;
+  border: 1px solid var(--controlBorder);
   border-radius: 12px;
-  flex-shrink: 0;
-}
-
-.promoContent {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.promoTitle {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text);
-  margin: 0;
-}
-
-.promoSubtitle {
-  font-size: 12px;
+  padding: 0 16px;
+  flex: 1;
+  min-width: 0;
   color: var(--textMuted);
-  margin: 0;
-  white-space: nowrap;
 }
 
-.promoButton {
-  margin-left: 8px;
-  padding: 10px 18px;
-  background-color: #2563eb;
-  color: #fff;
+.box:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: -1px;
+}
+
+.box input {
+  background: none;
   border: none;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: background-color 0.2s ease;
+  outline: none;
+  color: var(--text);
+  min-width: 0;
+  flex: 1;
+  height: 52px;
+  font-size: 16px;
 }
 
-.promoButton:hover {
-  background-color: #1d4ed8;
+.search button {
+  font-size: 16px;
+  min-width: 130px;
+}
+
+@media (width <= 600px) {
+  .search button {
+    min-width: auto;
+  }
+
+  .box {
+    padding-inline: 10px;
+    gap: 6px;
+  }
+
+  .box input {
+    font-size: 14px;
+  }
 }

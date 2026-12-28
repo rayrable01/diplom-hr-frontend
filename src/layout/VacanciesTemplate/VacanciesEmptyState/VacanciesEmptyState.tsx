@@ -34,5 +34,3 @@ export const VacanciesEmptyState: FC<VacanciesEmptyStateProps> = ({
     </div>
   );
 };
-
-export default VacanciesEmptyState;

@@ -1,49 +1,57 @@
-import { ChevronRight, ChevronDown } from 'lucide-react';
-import clsx from 'clsx';
+import { changePageAndScrollToTop, getPagination } from '@/utils/pagination';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import ui from '@/ui/Workspace/Workspace.module.css';
 import styles from './VacancyPagination.module.css';
 
-export const VacancyPagination = () => {
+interface Props {
+  page: number;
+  total: number;
+  size: number;
+  onPageChange: (pageNumber: number) => void;
+}
+
+export const VacancyPagination = ({ page, total, size, onPageChange }: Props) => {
+  const { currentPage, pageCount, startIndex, endIndex } = getPagination(page, total, size);
+
+  if (pageCount <= 1) return null;
+
   return (
-    <nav className={styles.paginationContainer} aria-label="Пагинация вакансий">
-      {/* Счётчик показанных */}
-      <span className={styles.counter}>Показано 1–20 из 1 248 вакансий</span>
-
-      {/* Кнопки страниц */}
-      <div className={styles.pagesList}>
+    <nav className={ui.row} aria-label="Страницы">
+      <span className={ui.muted}>
+        {startIndex + 1}–{endIndex} из {total}
+      </span>
+      <div className={ui.actions}>
         <button
-          type="button"
-          className={clsx(styles.pageButton, styles.pageButtonActive)}
-          aria-current="page"
+          className={ui.secondary}
+          aria-label="Назад"
+          disabled={currentPage <= 1}
+          onClick={() => changePageAndScrollToTop(currentPage - 1, onPageChange)}
         >
-          1
+          <ChevronLeft size={17} />
         </button>
-        <button type="button" className={styles.pageButton}>
-          2
-        </button>
-        <button type="button" className={styles.pageButton}>
-          3
-        </button>
-        <span className={styles.ellipsis} aria-hidden="true">
-          ...
-        </span>
-        <button type="button" className={styles.pageButton}>
-          42
-        </button>
-        <button type="button" className={styles.nextButton} aria-label="Следующая страница">
-          <ChevronRight size={16} />
-        </button>
-      </div>
-
-      {/* Селектор количества на страницу */}
-      <div className={styles.perPageSelector}>
-        <span>Показывать по:</span>
-        <button type="button" className={styles.perPageButton}>
-          <span>20</span>
-          <ChevronDown size={14} />
+        <div className={styles.pages}>
+          <select
+            className={ui.input}
+            aria-label="Страница"
+            value={currentPage}
+            onChange={(event) => changePageAndScrollToTop(Number(event.target.value), onPageChange)}
+          >
+            {Array.from({ length: pageCount }, (_, index) => (
+              <option key={index} value={index + 1}>
+                {index + 1} из {pageCount}
+              </option>
+            ))}
+          </select>
+        </div>
+        <button
+          className={ui.secondary}
+          aria-label="Вперёд"
+          disabled={currentPage >= pageCount}
+          onClick={() => changePageAndScrollToTop(currentPage + 1, onPageChange)}
+        >
+          <ChevronRight size={17} />
         </button>
       </div>
     </nav>
   );
 };
-
-export default VacancyPagination;
