@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "concurrently \"npm run dev:stub\" \"vite\"",
     "dev:stub": "tsx watch server/index.ts",
+    "dev:prod": "vite",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b --noEmit",
     "format": "prettier --write .",
